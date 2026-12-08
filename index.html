@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大學與五專畢業生｜互動式面試實戰與情境模擬工作坊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --surface-tag: #f5e6c4;
+      --surface-secondary-tint: #ebf2f5;
+      --surface-positive-tint: #edf5f1;
+      --surface-error-tint: #fdf2f1;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Non-Latin paired first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.01em;
+      --label-tracking: 0.04em;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Style Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-ghost {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--border-secondary);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--surface-error-tint);
+    }
+
+    /* Header & Workspace Control Panel */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .control-deck {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dept-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dept-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .dept-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .dept-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .track-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      gap: var(--space-xs);
+    }
+    .track-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: var(--badge-radius);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .track-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Quick Jump Nav */
+    .section-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .jump-link {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-secondary-tint);
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-fill.is-complete {
+      background: var(--positive);
+    }
+
+    /* Section 01: Mandala 3x3 Nine-Grid */
+    .mandala-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mandala-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mandala-cell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 144px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .mandala-cell:hover {
+      background: var(--surface-container);
+    }
+    .mandala-cell.is-selected {
+      background: var(--surface-secondary-tint);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .mandala-cell.is-center {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mandala-cell.is-center.is-selected {
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .mandala-cell.is-filled:not(.is-center) {
+      box-shadow: inset 0 3px 0 var(--positive);
+    }
+    .mandala-cell.is-filled.is-selected:not(.is-center) {
+      box-shadow: inset 0 3px 0 var(--positive), 0 0 0 2px var(--secondary);
+    }
+    .mandala-cell-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .mandala-cell-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .mandala-cell.is-center .mandala-cell-num {
+      color: var(--primary-container);
+    }
+    .mandala-status-dot {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .mandala-cell.is-filled .mandala-status-dot {
+      background: var(--surface-positive-tint);
+      color: var(--positive);
+    }
+    .mandala-cell.is-center .mandala-status-dot {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .mandala-cell-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+    .mandala-cell-preview {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .mandala-cell.is-center .mandala-cell-preview {
+      color: var(--surface-container-high);
+    }
+
+    .mandala-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hr-signal-callout {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-tag);
+      color: var(--tertiary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--border-secondary);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      line-height: 1.5;
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .textarea-input {
+      resize: vertical;
+      min-height: 84px;
+    }
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--surface-secondary-tint);
+    }
+
+    /* Section 02: Scenario & STAR(R) Simulator */
+    .simulator-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .scenario-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .scenario-tab {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .scenario-tab:hover {
+      background: var(--surface-container-high);
+    }
+    .scenario-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .scenario-tab-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .scenario-tab.is-active .scenario-tab-tag {
+      color: var(--primary-container);
+    }
+    .scenario-tab-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .scenario-prompt-box {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-bottom: var(--space-md);
+    }
+    .scenario-prompt-q {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+
+    .insight-block {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .compare-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+    .compare-box.is-ng {
+      background: var(--surface-error-tint);
+      border-color: var(--error);
+    }
+    .compare-box.is-ok {
+      background: var(--surface-positive-tint);
+      border-color: var(--positive);
+    }
+    .compare-box-title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .compare-box.is-ng .compare-box-title { color: var(--error); }
+    .compare-box.is-ok .compare-box-title { color: var(--positive); }
+
+    /* STAR(R) Timer & Pacing Bar */
+    .timer-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .timer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .timer-clock {
+      font-family: var(--font-label);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+    .timer-phase-badge {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pacing-segments {
+      display: grid;
+      grid-template-columns: 20fr 15fr 50fr 20fr 15fr;
+      gap: 2px;
+      height: 10px;
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      background: var(--surface-container-high);
+    }
+    .pacing-seg {
+      background: var(--data-context);
+      opacity: 0.45;
+      transition: opacity var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pacing-seg.is-s { background: var(--data-1); }
+    .pacing-seg.is-t { background: var(--data-3); }
+    .pacing-seg.is-a { background: var(--data-2); }
+    .pacing-seg.is-r { background: var(--data-1); }
+    .pacing-seg.is-refl { background: var(--data-4); }
+    .pacing-seg.is-active { opacity: 1; }
+    .pacing-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .star-form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .star-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--badge-radius);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      margin-right: var(--space-xs);
+    }
+
+    .coach-feedback-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-item {
+      font-size: 0.875rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .feedback-item.is-good { color: var(--positive); }
+    .feedback-item.is-warn { color: var(--tertiary); }
+    .feedback-item.is-bad { color: var(--error); }
+
+    /* Section 03: Common Q&A + Reverse Questions */
+    .qa-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-body {
+      padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .accordion-item.is-open .accordion-body {
+      display: block;
+    }
+    .accordion-chevron {
+      transition: transform var(--dur-micro) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .reverse-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .reverse-q-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .reverse-q-item.is-picked {
+      background: var(--surface-secondary-tint);
+      border-color: var(--secondary);
+    }
+    .reverse-q-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Section 04: Red Flags Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .taboo-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .taboo-quote {
+      font-weight: 700;
+      color: var(--error);
+      background: var(--surface-error-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border-left: 3px solid var(--error);
+    }
+    .taboo-hr {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .taboo-fix {
+      font-size: 0.875rem;
+      background: var(--surface-positive-tint);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border-left: 3px solid var(--positive);
+    }
+
+    /* Section 05: Pre / During / Post Checklist */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .checklist-row:last-child {
+      border-bottom: none;
+    }
+    .checklist-input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+    }
+    .checklist-text.is-done {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline status toast / banner */
+    .inline-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--positive);
+      min-height: 1.4em;
+    }
+
+    /* Container query example on card-wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .scenario-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 900px) {
+      .mandala-layout, .simulator-layout, .qa-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .mandala-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mandala-cell.is-center {
+        grid-column: 1 / -1;
+      }
+      .control-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">面試實戰工作坊</span>
+          <span class="dossier-meta">大學 × 五專畢業生專用 · 曼陀羅九宮格 × STAR(R) × HR顧問視角</span>
+        </div>
+        <div class="header-actions">
+          <span id="save-status" class="inline-status" role="status" aria-live="polite"></span>
+          <button type="button" class="btn btn-secondary" onclick="exportDossier()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            匯出面試備忘錄
+          </button>
+          <button type="button" id="reset-btn" class="btn btn-danger-ghost" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            重設我的紀錄
+          </button>
+        </div>
+      </div>
+      <div role="note" style="margin: 0 0 var(--space-md) 0; padding: var(--space-sm) var(--space-md); background: var(--surface-tag); border-left: 4px solid var(--primary-container); border-radius: var(--rounded); font-size: 0.875rem; color: var(--on-surface);">
+        <strong>練習前請注意：</strong>你的筆記只會儲存在「這台電腦的這個瀏覽器」中，不會上傳到網路，也不會自動同步到其他裝置。若使用學校電腦教室或其他公用電腦，離開前請先按「匯出面試備忘錄」存成檔案，再按「重設我的紀錄」清空，以免下一位使用者看到你的內容。
+      </div>
+      <h1 class="title">畢業生面試實戰與情境模擬工作坊</h1>
+      <p class="standfirst">涵蓋護理、視光、幼保、資訊、企管、餐旅、長照七大科系——以九宮格思考法盤點核心競爭力，結合 HR 主管評估訊號與 120 秒 STAR(R) 模擬演練，在進入職場前做好充分準備。</p>
+    </header>
+
+    <!-- WORKSPACE CONTROL DECK -->
+    <section class="control-deck" aria-label="科系與學制設定">
+      <div class="control-row">
+        <div class="control-group">
+          <span class="control-label">STEP 01 · 選擇你的應徵科系領域</span>
+          <div id="dept-pills" class="dept-pills" role="group" aria-label="科系選擇"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">STEP 02 · 學制視角切換</span>
+          <div class="track-switch" role="group" aria-label="學制選擇">
+            <button type="button" id="track-univ" class="track-btn is-active" onclick="setTrack('univ')">大學畢業生</button>
+            <button type="button" id="track-five" class="track-btn" onclick="setTrack('five')">五專畢業生</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dept-brief-banner" class="hr-signal-callout"></div>
+
+      <nav class="section-jump-bar" aria-label="工作坊單元導覽">
+        <a href="#sec-mandala" class="jump-link">01 九宮格盤點</a>
+        <a href="#sec-simulator" class="jump-link">02 STAR(R) 情境模擬</a>
+        <a href="#sec-qa" class="jump-link">03 必考題與反問清單</a>
+        <a href="#sec-taboo" class="jump-link">04 HR 地雷紅綠燈</a>
+        <a href="#sec-checklist" class="jump-link">05 面試前後檢核表</a>
+      </nav>
+    </section>
+
+    <!-- KPI PROGRESS STRIP -->
+    <section class="kpi-grid" aria-label="備戰進度總覽">
+      <div class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">九宮格核心盤點</span>
+          <span class="index-num">01</span>
+        </div>
+        <div id="kpi-mandala-val" class="value">0 / 8</div>
+        <div class="kpi-sub">已完成曼陀羅八大維度筆記</div>
+        <div class="progress-track"><div id="kpi-mandala-bar" class="progress-fill" style="width: 0%;"></div></div>
+      </div>
+      <div class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">科系情境題演練</span>
+          <span class="index-num">02</span>
+        </div>
+        <div id="kpi-star-val" class="value">0 / 3</div>
+        <div class="kpi-sub">當前科系 STAR(R) 擬答撰寫</div>
+        <div class="progress-track"><div id="kpi-star-bar" class="progress-fill" style="width: 0%;"></div></div>
+      </div>
+      <div class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">反問問題軍火庫</span>
+          <span class="index-num">03</span>
+        </div>
+        <div id="kpi-reverse-val" class="value">0 / 3</div>
+        <div class="kpi-sub">建議精選 2–3 題帶進面試尾聲</div>
+        <div class="progress-track"><div id="kpi-reverse-bar" class="progress-fill" style="width: 0%;"></div></div>
+      </div>
+      <div class="figure-card kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">面試全流程檢核</span>
+          <span class="index-num">04</span>
+        </div>
+        <div id="kpi-check-val" class="value">0 / 15</div>
+        <div class="kpi-sub">面試前・中・後關鍵準備事項</div>
+        <div class="progress-track"><div id="kpi-check-bar" class="progress-fill" style="width: 0%;"></div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: MANDALA 9-GRID -->
+    <section id="sec-mandala">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-pill">曼陀羅計畫術</span>
+          <span class="dossier-meta">3×3 九宮格面試競爭力盤點</span>
+        </div>
+      </div>
+      <h2 class="section-heading">九宮格思考法：把零散經歷收斂為 8 個說服面試官的證據</h2>
+      <p class="section-sub">中央格是你在目標機構的「核心錄取定位」，周圍 8 格對應 HR 主管評估的 8 個關鍵訊號。點選任一格查看該科系建議重點，並寫下你自己的真實案例。</p>
+
+      <div class="mandala-layout">
+        <div id="mandala-grid" class="mandala-grid" role="grid" aria-label="九宮格思考法矩陣"></div>
+
+        <aside class="figure-card mandala-inspector" aria-live="polite">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span id="inspector-badge" class="dossier-pill">核心定位</span>
+              <span id="inspector-subtitle" class="dossier-meta">CENTER · 00</span>
+            </div>
+          </div>
+          <h3 id="inspector-title" class="section-heading"></h3>
+          <div class="hr-signal-callout">
+            <strong>HR 主管／顧問視角：</strong>
+            <span id="inspector-hr-why"></span>
+          </div>
+          <div>
+            <span class="control-label">本科系建議盤點關鍵字</span>
+            <div id="inspector-keywords" class="tag-chip-row" style="margin-top: var(--space-xs);"></div>
+          </div>
+          <div class="field-group">
+            <label for="mandala-note-input" class="field-label">
+              <span>我的個人經歷／亮點筆記</span>
+              <span id="mandala-char-count" class="field-hint">0 字</span>
+            </label>
+            <textarea id="mandala-note-input" class="textarea-input" rows="4" oninput="saveMandalaNote(this.value)"></textarea>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" onclick="fillMandalaTemplate()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              帶入本科系撰寫引導
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SCENARIO & STAR(R) SIMULATOR -->
+    <section id="sec-simulator" class="card-wrapper">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-pill">實戰模擬器</span>
+          <span class="dossier-meta">科系客製化情境題 × STAR(R) 結構化擬答</span>
+        </div>
+      </div>
+      <h2 class="section-heading">科系情境題拆解與 120 秒 STAR(R) 模擬演練</h2>
+      <p class="section-sub">STAR 是「誠實的探測器」：情境與任務控制在 30 秒內，把 60% 時間留給「我」親自採取的行動，並以可量化的結果收尾；若是失敗經驗題，務必加上第二個 R（反思 Reflection）。</p>
+
+      <div id="scenario-tabs" class="scenario-tabs" role="tablist" aria-label="科系情境題選擇"></div>
+
+      <div class="simulator-layout">
+        <!-- Left: HR Breakdown & Sample Answer -->
+        <div class="figure-card">
+          <div class="scenario-prompt-box">
+            <span id="sim-q-type" class="dossier-pill">情境應變題</span>
+            <p id="sim-q-text" class="scenario-prompt-q"></p>
+          </div>
+
+          <div>
+            <strong>HR 主管／面試官真正想評估什麼？</strong>
+            <p id="sim-hr-intent" style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);"></p>
+          </div>
+
+          <div class="insight-block">
+            <strong id="sim-track-heading">學制加分切角</strong>
+            <p id="sim-track-tip" style="margin: 0; color: var(--secondary); font-weight: 600;"></p>
+          </div>
+
+          <div class="insight-block">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <strong>NG 回答 vs 高分 STAR(R) 示範</strong>
+              <button type="button" class="btn btn-secondary" onclick="loadSampleIntoEditor()">
+                <i data-lucide="copy-plus" aria-hidden="true"></i>
+                將高分範本帶入右側修改
+              </button>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box is-ng">
+                <div class="compare-box-title">❌ 扣分模糊回答</div>
+                <div id="sim-ng-example"></div>
+              </div>
+              <div class="compare-box is-ok">
+                <div class="compare-box-title">✅ 高分 STAR(R) 示範</div>
+                <div id="sim-ok-example"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive STAR(R) Builder + 120s Timer -->
+        <div class="figure-card">
+          <div class="timer-panel">
+            <div class="timer-top">
+              <div>
+                <span class="control-label">120 秒口說節奏模擬計時器</span>
+                <div style="display: flex; align-items: baseline; gap: var(--space-sm); margin-top: var(--space-xs);">
+                  <span id="timer-display" class="timer-clock">02:00</span>
+                  <span id="timer-phase" class="timer-phase-badge">準備開講 · 建議總長 90–120 秒</span>
+                </div>
+              </div>
+              <div class="header-actions">
+                <button type="button" id="timer-toggle-btn" class="btn btn-accent" onclick="toggleTimer()">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  開始計時
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetTimer()">
+                  重設
+                </button>
+              </div>
+            </div>
+            <div class="pacing-segments" aria-hidden="true">
+              <div id="seg-s" class="pacing-seg is-s"></div>
+              <div id="seg-t" class="pacing-seg is-t"></div>
+              <div id="seg-a" class="pacing-seg is-a"></div>
+              <div id="seg-r" class="pacing-seg is-r"></div>
+              <div id="seg-refl" class="pacing-seg is-refl"></div>
+            </div>
+            <div class="pacing-legend">
+              <span>S 情境 20s</span>
+              <span>T 任務 15s</span>
+              <span>A 行動 50s（主角是我）</span>
+              <span>R 結果 20s</span>
+              <span>R 反思 15s</span>
+            </div>
+          </div>
+
+          <div class="star-form-stack">
+            <div class="field-group">
+              <label for="star-s" class="field-label">
+                <span><span class="star-step-badge">S</span>Situation 情境（約 20 秒）</span>
+                <span class="field-hint">時間・地點・遇到的挑戰</span>
+              </label>
+              <textarea id="star-s" class="textarea-input" rows="2" oninput="saveStarField('s', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="star-t" class="field-label">
+                <span><span class="star-step-badge">T</span>Task 任務（約 15 秒）</span>
+                <span class="field-hint">你負責的具體職責或目標</span>
+              </label>
+              <textarea id="star-t" class="textarea-input" rows="2" oninput="saveStarField('t', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="star-a" class="field-label">
+                <span><span class="star-step-badge">A</span>Action 行動（約 50 秒 · 佔六成篇幅）</span>
+                <span class="field-hint">務必用「我」開頭，列出 2–3 個步驟</span>
+              </label>
+              <textarea id="star-a" class="textarea-input" rows="3" oninput="saveStarField('a', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="star-r" class="field-label">
+                <span><span class="star-step-badge">R</span>Result 結果（約 20 秒）</span>
+                <span class="field-hint">量化數字（% / 分鐘 / 件數）或質化肯定</span>
+              </label>
+              <textarea id="star-r" class="textarea-input" rows="2" oninput="saveStarField('r', this.value)"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="star-refl" class="field-label">
+                <span><span class="star-step-badge">R</span>Reflection 反思與優化（約 15 秒 · 失敗/挫折題必備）</span>
+                <span class="field-hint">從中學到什麼？之後如何改善？</span>
+              </label>
+              <textarea id="star-refl" class="textarea-input" rows="2" oninput="saveStarField('refl', this.value)"></textarea>
+            </div>
+          </div>
+
+          <div id="star-coach-feedback" class="coach-feedback-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: COMMON Q&A & REVERSE QUESTIONS -->
+    <section id="sec-qa">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-pill">共通必考題</span>
+          <span class="dossier-meta">人資高頻提問解析 × 高情商反問軍火庫</span>
+        </div>
+      </div>
+      <h2 class="section-heading">人資必問 7 大共通題拆解與「還有什麼問題嗎？」反問清單</h2>
+      <p class="section-sub">除了專業情境題，面試官透過共通題評估你的動機、穩定度與溝通邏輯；面試尾聲的反問問題，更是展現求職主動性的關鍵加分點。</p>
+
+      <div class="qa-two-col">
+        <div id="common-qa-list" class="accordion-list"></div>
+
+        <aside class="figure-card">
+          <div class="dossier-bar">
+            <div class="dossier-bar-left">
+              <span class="dossier-pill">反問軍火庫</span>
+              <span id="reverse-picked-count" class="dossier-meta">已選 0 / 3 題</span>
+            </div>
+          </div>
+          <h3 class="section-heading" style="font-size: var(--subhead-size);">面試尾聲必備：挑選 2–3 題反問面試官</h3>
+          <p class="field-hint" style="margin: 0 0 var(--space-sm) 0;">千萬別回答「我沒有問題」，也別問官網查得到的福利。勾選最適合你應徵場次的問題帶去面試：</p>
+          <div id="reverse-q-list" class="reverse-q-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 04: HR TABOO RADAR -->
+    <section id="sec-taboo">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-pill">避雷雷達</span>
+          <span class="dossier-meta">HR 主管最怕聽到的 11 句面試禁忌語與高情商翻譯</span>
+        </div>
+      </div>
+      <h2 class="section-heading">面試應答地雷紅綠燈：別讓無心的一句話扣光分數</h2>
+      <p class="section-sub">面試往往不是輸在能力，而是輸在不經意暴露出「沒做功課、愛抱怨、缺乏主見」。點擊分類篩選查看 HR 內心解讀與替代說法。</p>
+
+      <div id="taboo-filter-bar" class="filter-bar" role="group" aria-label="地雷分類篩選">
+        <button type="button" class="filter-pill is-active" onclick="setTabooFilter('all')">全部地雷 (11)</button>
+        <button type="button" class="filter-pill" onclick="setTabooFilter('attitude')">態度與動機類</button>
+        <button type="button" class="filter-pill" onclick="setTabooFilter('expression')">表達與結構類</button>
+        <button type="button" class="filter-pill" onclick="setTabooFilter('leaving')">離職與提問類</button>
+      </div>
+
+      <div id="taboo-grid" class="card-grid"></div>
+    </section>
+
+    <!-- SECTION 05: INTERVIEW CHECKLIST -->
+    <section id="sec-checklist">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-pill">行動檢核</span>
+          <span class="dossier-meta">面試前・面試中・面試後全流程注意事項</span>
+        </div>
+      </div>
+      <h2 class="section-heading">面試全流程檢核表：從收到邀約到談完後的關鍵接觸點</h2>
+      <p class="section-sub">根據企業招募實務，面試前、中、後的每一個細節都在累積錄取信任感。逐項確認並勾選，系統將自動儲存你的準備進度。</p>
+
+      <div id="checklist-phases" class="phase-grid"></div>
+    </section>
+
+    <!-- SOURCES FOOTER -->
+    <footer class="aside-box">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">參考框架與資料來源</span>
+          <span class="dossier-meta">Grounding & Methodology</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+        本互動工作坊內容架構與實務建議整理自：Mocky.pro《STAR 原則範本與範例回答（2026）》、維基百科《STAR 原則》及《工作面試》詞條（90–120 秒時間分配建議）、104 職場力《面試關鍵要領：7項觀察指標與10大面試陷阱》與《避免求職面試出局 11 句話》及《前 Google 人資推薦反問問法》、Cheers 快樂工作人《面試自我介紹架構》與《20 個面試反問問題》、經理人《面試避免使用的 7 句話》與《拿到 offer 前後的跟進重點》、面試趣 Blog《STAR 原則應用與新鮮人材料準備》、Edenred《面試前中後 4 階段準備清單》、T客邦《面試禁忌語 11 句》與 BetweenGos《面試十大扣分地雷》，並結合九宮格思考法（曼陀羅計畫術）與台灣大學、五專七大科系職場實務情境編製。
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script>
+    // =========================================================
+    // 1. DOMAIN DATA (All strings use backtick template literals)
+    // =========================================================
+
+    const DEPARTMENTS = {
+      nursing: {
+        id: `nursing`,
+        name: `護理科系`,
+        shortTag: `臨床・急重症・門診照護`,
+        univFocus: `大學護理生可強調「實證護理思維、個案報告統整、跨專業團隊溝通」以及長期進階護理師（NP）或專科發展潛力。`,
+        fiveFocus: `五專護理生擁有最後一年扎實的臨床實習與早鳥考照優勢，面試時請重點凸顯「技術操作熟練度、輪班抗壓性與能快速銜接臨床的即戰力」。`,
+        centerGoal: {
+          univ: `具備臨床安全意識、實證評估能力與同理溝通的護理新血`,
+          five: `具備扎實實習手感、考照即戰力與高抗壓性的臨床護理夥伴`
+        },
+        mandalaTips: {
+          1: {
+            why: `醫院護理部最先確認執照狀態與基本救命術能力，確保能安全上線。`,
+            keywords: [`護理師執照／考照時程`, `BLS / ACLS 證照`, `給藥三讀五對`, `無菌技術操作`]
+          },
+          2: {
+            why: `臨床實習站別（內外婦兒急重症）與實際照護床數，是判斷適應力的重要依據。`,
+            keywords: [`各科別實習表現`, `個案護理報告`, `臨床老師評語`, `協助突發狀況紀錄`]
+          },
+          3: {
+            why: `讓護理長看到你為何選擇這家醫院或這個科別（如急診、病房、門診），而非亂槍打鳥。`,
+            keywords: [`醫院評鑑等級與特色醫療`, `新人訓練制度（NPGY）`, `單位照護特性`, `輪班配合意願`]
+          },
+          4: {
+            why: `臨床現場變化快，面試官想確認你在緊急時刻會依流程求援，而不是慌亂獨斷。`,
+            keywords: [`異常生命徵象通報`, `忙碌時優先順序（Triage）`, `急症應變冷靜度`, `適時向學長姐求援`]
+          },
+          5: {
+            why: `護理是高度團隊協作，交班清楚與面對家屬情緒的穩定度至關重要。`,
+            keywords: [`SBAR 交班架構`, `安撫焦急家屬同理心`, `跨職類（醫師/藥師）聯繫`, `接收學長姐指正態度`]
+          },
+          6: {
+            why: `護理新人期壓力大，醫院看重你能坦承疏失並建立防呆習慣的成長心態。`,
+            keywords: [`實習技術失誤修正`, `病人安全通報觀念`, `建立個人檢核筆記`, `心理壓力自我調適`]
+          },
+          7: {
+            why: `醫院投入培訓成本高，希望看到你願意留下來學習至少 1–2 年以上的規劃。`,
+            keywords: [`N1–N4 進階規劃`, `單位留任意願`, `五專／大學學歷優勢轉化`, `持續學習新醫材與照護指引`]
+          },
+          8: {
+            why: `主動詢問單位新人導師（Preceptor）帶教方式，能展現極高的專業成熟度。`,
+            keywords: [`Preceptor 帶教期間長度`, `單位常見疾病照護類型`, `服裝儀容整潔樸素`, `提前 10 分鐘報到`]
+          }
+        },
+        scenarios: [
+          {
+            type: `危機應變題`,
+            title: `家屬焦急質疑給藥與點滴`,
+            question: `實習或剛上線時，一位住院病人的家屬情緒很激動地衝到護理站，質疑點滴快滴完了沒人管、懷疑上一班給錯藥，你當下會如何處理？`,
+            hrIntent: `評估兩件事：第一，情緒穩定度與同理心（不與家屬正面起衝突）；第二，病人安全流程（先看病人與核對醫囑，必要時通報學長姐，絕不憑記憶亂保證）。`,
+            ng: `「我會馬上跟家屬道歉說可能是上一班太忙忘記了，請他先不要生氣，我等一下立刻幫他換點滴。」（推卸責任給上一班且未即時確認安全）`,
+            ok: `「（S）實習期間曾遇家屬因點滴警報聲感到焦慮激動。（T）我需在安撫情緒同時確保給藥安全。（A）我先放低姿態請家屬一同回病房查看，立即檢查點滴管路與剩餘量並依三讀五對核對醫囑單，同步透過護理站請負責學姐雙重確認，最後用白話向家屬說明目前劑量與安全機制。（R）家屬情緒平復並感謝我的仔細，學姐也肯定我優先保障病人安全且懂得適時回報。」`,
+            draft: {
+              s: `在內科病房實習時，一位中風長輩的家屬因為看到點滴快見底且機器發出警示音，焦急到護理站質疑我們疏於照顧。`,
+              t: `我的任務是在不激化衝突的前提下，第一時間確認點滴與用藥安全，並讓家屬感到被重視。`,
+              a: `首先我先同理家屬的擔心並請他帶我立即回到床邊查看；接著我檢查靜脈留置針通暢度與剩餘量，並依三讀五對重新核對治療紀錄確認藥劑無誤；最後我請帶教老師一同向家屬說明輸液警示的正常機制並更換新點滴。`,
+              r: `家屬在 5 分鐘內情緒明顯緩和，出院時還特別在意見表上稱讚實習生反應耐心且細心。`,
+              refl: `這件事讓我學會面對質疑時要先「查證現場」再「溫和說明」，絕不隨意猜測或推給上一班。`
+            }
+          },
+          {
+            type: `團隊溝通題`,
+            title: `交班忙亂中的溝通落差`,
+            question: `交班時段非常忙碌，學長姐語氣很急促，而且你發現某位病人的檢驗數據與醫囑待確認，但學長姐似乎覺得不急，你怎麼辦？`,
+            hrIntent: `觀察你是否具備「以病人安全為核心」的溝通技巧（如 SBAR），以及在不冒犯資深同事下把關鍵訊息講清楚的能力。`,
+            ng: `「既然學長姐都說沒關係，那我就先照做，反正有事是學長姐負責。」（缺乏專業警覺與團隊補位意識）`,
+            ok: `「（S）實習交班時曾發現病人血鉀數據偏低但白班尚未補醫囑。（T）我必須在忙碌中確保這項風險不被漏掉。（A）我先整理好檢驗值與生命徵象數據，等學姐手邊針劑確認完的空檔，用 SBAR 簡短在 30 秒內報告異常數值與可能風險，並主動詢問是否需要我先協助聯繫值班醫師。（R）學姐立刻發現遺漏並通知醫師開立處置，病人未發生心律不整風險。」`,
+            draft: {
+              s: `外科實習白班轉小夜班交班時，病房同時有兩位新病人入院，我發現其中一位術後病人引流量突然偏多且顏色轉鮮紅。`,
+              t: `我需要在 1 分鐘內讓忙碌的學姐掌握異常警訊，確保術後出血風險能被立即評估。`,
+              a: `我先快速量測病人當下的血壓與脈搏做對照，整理成 30 秒的 SBAR 重點；在學姐換床單空檔上前簡潔說明數值變化與引流液量；並主動表示我可以先備妥紗布與記錄時間。`,
+              r: `學姐馬上前往評估並通知主治醫師，及早處理了傷口滲血問題，事後交班會議也特別鼓勵實習生敢於主動反映異常。`,
+              refl: `我深刻體會「講重點、帶數據」比單純口頭緊張更有效，這也是我後來養成寫 SBAR 便利貼的原因。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `實習操作或準備失誤經驗`,
+            question: `請分享一次你在實習或技術練習中犯錯、或被老師／學長姐嚴厲指正的經驗，你後來怎麼修正？`,
+            hrIntent: `這題用 STARR 檢驗抗壓性與誠信。護理最忌諱隱瞞錯誤或只找藉口；面試官要看你「如何建立防錯機制」。`,
+            ng: `「我實習都很認真從來沒犯過錯，只有一次因為病人一直動才沒打上針。」（完美失敗＋歸咎他人）`,
+            ok: `「（S）首次獨立執行無菌導尿準備時，因緊張手背不小心碰到無菌區邊緣。（T）當時目標是順利完成無菌備物並保障感染控制。（A）我當下立即停手並主動向指導老師坦承污染，重新拆開一份新衛材從頭鋪設，事後更利用課後時間在示範教室加練流程。（R）該次技術測驗最終順利通過，後續實習未再發生無菌破口。（R反思）我學到『誠實停損比面子重要』，之後每個步驟前我都會先默念檢查點。」`,
+            draft: {
+              s: `在兒科實習準備給藥時，我因為同時想趕快幫另一床量體溫，在核對劑量時差點少算了一次體重換算。`,
+              t: `當時我的任務是準確完成兒科高警訊藥物的劑量換算與給藥準備。`,
+              a: `在給藥前老師抽問時我發現誤差，立刻誠實承認自己分心並重新計算兩遍；當晚我重新整理兒科常用藥物換算公式卡片隨身攜帶，並規定自己配藥時段絕不同時處理其他雜事。`,
+              r: `接下來三週實習我負責的所有給藥計算正確率達到 100%，老師在實習總評中稱讚我改進速度很快。`,
+              refl: `這次經驗讓我明白臨床上「一次只能專心做好一件事」，也養成了自我雙重驗算的習慣。`
+            }
+          }
+        ]
+      },
+      optometry: {
+        id: `optometry`,
+        name: `視光科系`,
+        shortTag: `驗光所・眼科診所・眼鏡連鎖`,
+        univFocus: `大學視光生可凸顯「雙眼視覺機能評估、角膜塑型或特殊鏡片驗配、視力保健研究與完整臨床判讀力」。`,
+        fiveFocus: `五專視光生具深厚實務訓練與門市/診所接軌優勢，面試時請強調「驗光儀器操作精準度、配鏡加工熟練度與對各年齡層顧客的親切衛教能力」。`,
+        centerGoal: {
+          univ: `兼具視機能臨床判讀與高信任度衛教溝通的專業驗光人才`,
+          five: `儀器操作純熟、配鏡實務扎實且能溫暖服務顧客的視光即戰力`
+        },
+        mandalaTips: {
+          1: {
+            why: `驗光師／驗光生執照是執業核心，加上他覺式/自覺式驗光與加工能力最具說服力。`,
+            keywords: [`驗光師／驗光生證照`, `綜合驗光儀操作`, `眼鏡磨片加工`, `隱形眼鏡與角膜地圖儀判讀`]
+          },
+          2: {
+            why: `眼科實習或眼鏡門市工讀經歷，證明你已熟悉真實顧客問診與看診節奏。`,
+            keywords: [`眼科醫院／連鎖眼鏡實習`, `視力篩檢志工服務`, `雙眼視異常案例報告`, `門市客訴協助處理`]
+          },
+          3: {
+            why: `眼科診所、專業驗光所與零售連鎖門市訴求不同，須展現你對該機構定位的了解。`,
+            keywords: [`臨床醫療 vs 零售服務差異`, `機構主推鏡片與儀器設備`, `兒童近視控制／老花多焦市場`, `考照與執業登記規劃`]
+          },
+          4: {
+            why: `顧客配戴不適回店反映是視光高頻考題，考驗你是否能耐心重檢而非推卸。`,
+            keywords: [`配戴頭暈／視物變形排查`, `瞳距與頂點距離複檢`, `漸進多焦適應衛教`, `安撫焦慮家長或長輩`]
+          },
+          5: {
+            why: `無論在眼科配合醫師，或在門市配合銷售夥伴，都需要專業數據交接與同理溝通。`,
+            keywords: [`白話翻譯驗光數據`, `與眼科醫師／配鏡師協作`, `傾聽顧客真實用眼情境`, `不強迫推銷的信任感`]
+          },
+          6: {
+            why: `從度數判斷誤差或顧客溝通失誤中復盤，是成為資深驗光人員的必經過程。`,
+            keywords: [`過度矯正（過矯）教訓`, `問診遺漏用眼習慣反思`, `建立標準問診檢核表`, `持續進修視光新知`]
+          },
+          7: {
+            why: `視光領域強調專業信任與長期客群經營，機構重視穩定度與學習新鏡片技術的意願。`,
+            keywords: [`專精兒童視力或低視能領域`, `考取進階驗光師目標`, `門市管理或專業技術路線`, `服務熱忱與細心特質`]
+          },
+          8: {
+            why: `了解機構的驗光流程標準時間與儀器配置，能展現你真正重視專業品質。`,
+            keywords: [`平均單人驗光流程時間`, `團隊內部分工模式`, `儀容整潔與專業鏡框配戴`, `準時到場禮儀`]
+          }
+        },
+        scenarios: [
+          {
+            type: `危機應變題`,
+            title: `顧客配鏡後頭暈抱怨不適`,
+            question: `一位顧客三天前在店裡配了新眼鏡（或漸進多焦鏡片），今天回來氣沖沖說戴了頭暈、看地面會浮動，堅持是驗光不準要求直接退費，你會怎麼處理？`,
+            hrIntent: `視光最核心的實務場景：不慌張推卸、懂得先安撫情緒，並按步驟「先檢查鏡片與鏡框參數，再複檢雙眼視與度數」，最後給出專業解方。`,
+            ng: `「新眼鏡本來就要適應一兩個星期，是你自己還沒習慣，度數電腦測出來都沒問題不能退啦。」（否定顧客感受直接引爆衝突）`,
+            ok: `「（S）實習時遇過長輩配戴漸進多焦鏡片三天後反映走路頭暈想退貨。（T）我需先安撫情緒並找出不適的真正原因。（A）我先誠懇致歉並請他坐下休息，接著先用鏡片驗度儀核對製作度數與瞳距是否符合處方，並檢查鏡框傾角與頂點距離；發現是鼻墊高度偏移導致光心下移，微調鏡框並重新複檢確認度數舒適後，再用生活場景示範轉頭看階梯的方式。（R）顧客當場試戴 10 分鐘後頭暈消失，滿意離開並在兩週後帶太太來配鏡。」`,
+            draft: {
+              s: `在眼鏡門市實習時，一位中年顧客取鏡兩天後回店抱怨看電腦與走路時眼壓很重，要求直接退費。`,
+              t: `我的任務是冷靜找出鏡片製作或度數適應的問題點，挽回顧客對專業的信任。`,
+              a: `我先遞水請他入座並仔細聽他描述不適發生在看遠還是看近；接著拿鏡架檢查瞳孔定位與鏡面彎度，發現他舊眼鏡散光軸度差了 15 度且框面過彎；我和驗光師複檢後重調框型並給予一週適應追蹤。`,
+              r: `顧客現場就感受到視線清晰許多，最終沒有退費，還在 Google 評論給予五星肯定。`,
+              refl: `這讓我學到「舊鏡處方與配戴習慣」跟新驗光數據一樣重要，問診不能只靠機器。`
+            }
+          },
+          {
+            type: `專業溝通題`,
+            title: `顧客只想快速便宜拒做檢查`,
+            question: `遇到趕時間的顧客或帶孩子來的家長，直接說：「照舊度數配就好，不用再驗那麼久！」你如何說服他配合完整視光檢查？`,
+            hrIntent: `評估你的衛教表達力——能否用顧客聽得懂的「切身利益」（如避免度數過深頭痛、孩童假性近視風險），代替生硬的專業術語。`,
+            ng: `「這是公司規定一定要全部驗完，不驗萬一出事我們不負責喔。」（官僚威脅感）`,
+            ok: `「（S）門診實習常遇家長只拿舊鏡框要求照配。（T）我需在 1 分鐘內讓家長理解複檢的必要性。（A）我先肯定家長想省時間的需求，再舉例說明孩子近半年睫狀肌調節變化很快，若直接照舊度數或只看電腦數值，容易造成過度矯正反而加深疲勞，並承諾透過重點流程控制在 15 分鐘內完成雙眼視平衡確認。（R）家長同意配合檢查，結果真的發現孩子右眼是假性近視調節緊張，成功避免配錯度數。」`,
+            draft: {
+              s: `假日門市忙碌時，一位大學生拿著斷掉的舊眼鏡說趕著上課，希望直接照舊度數重配一模一樣的鏡片。`,
+              t: `我要用不拖延的方式說服他接受至少核心的度數與散光複檢，確保新眼鏡戴得舒服。`,
+              a: `我先向他說明製作鏡片這段空檔就能快速幫他做一次雙眼視力核對，只需 8 分鐘；並用他每天看筆電的習慣舉例，度數微調能減少下午眼睛痠澀。`,
+              r: `他點頭接受複檢，測出左眼散光其實增加了 50 度，新眼鏡戴上後他驚訝視線變得更立體清晰。`,
+              refl: `站在對方的「時間成本與用眼舒適」出發溝通，比搬出專業規定更有說服力。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `驗光判讀或溝通失誤復盤`,
+            question: `請分享一次你在實習或實作課中，曾遇過驗光數據判讀偏差、鏡片加工失誤或與患者溝通落差的經驗。`,
+            hrIntent: `看你面對專業細節失誤時的態度：能否坦然承認並建立標準化複檢習慣。`,
+            ng: `「因為那台機器那天剛好沒校正，所以才會測不準。」（把問題推給設備）`,
+            ok: `「（S）大三實作驗光時，因忽略受測者未充分放鬆調節，導致近視度數多測了 50 度。（T）目標是產出最貼近日常舒適度的處方。（A）指導老師提醒後，我重新以霧視法放鬆調節並進行紅綠雙色測試確認，事後也整理了自覺式驗光 5 步驟檢核清單貼在練習本上。（R）期末實作考核時，我在 15 分鐘內準確完成雙眼平衡測試並獲高分。（R反思）我領悟到儀器數據只是起點，『標準流程與耐心引導受測者放鬆』才是關鍵。」`,
+            draft: {
+              s: `在校內磨片實作課時，因為沒有再次確認散光軸度標記點，磨完才發現鏡片軸位偏了 5 度。`,
+              t: `我必須嚴格把關每一副成品的光學品質，確保達到國家標準容許誤差內。`,
+              a: `我主動向老師報告並重領鏡片重製，同時建立「上吸盤前二次核對軸位與瞳距」的個人口訣。`,
+              r: `後續實習期間協助加工超過 60 副眼鏡，成品複檢零退件。`,
+              refl: `鏡片差幾度戴起來就是天壤之別，養成「寧可多花 10 秒確認」的習慣非常重要。`
+            }
+          }
+        ]
+      },
+      ece: {
+        id: `ece`,
+        name: `幼保科系`,
+        shortTag: `幼兒園・托嬰中心・早療機構`,
+        univFocus: `大學幼保／幼教生可強調「課程主題統整設計、幼兒發展觀察紀錄、融合教育與親師合作策略」。`,
+        fiveFocus: `五專幼保生具備多年實務課程與保育技術訓練，面試時請凸顯「帶班節奏掌控力、說故事與教具創作力、對嬰幼兒安全敏感度」。`,
+        centerGoal: {
+          univ: `能設計適齡課程並與家長建立信任夥伴關係的專業教保人才`,
+          five: `具備安全敏感度、豐富實務帶班手感與愛心耐心的保育實戰夥伴`
+        },
+        mandalaTips: {
+          1: {
+            why: `托嬰與幼兒園首重法定資格與急救安全能力，這是家長最在意的底線。`,
+            keywords: [`教保員資格／保母證照`, `嬰幼兒 CPR 與異物梗塞急救`, `適齡教案設計`, `蒙特梭利／主題式教學經驗`]
+          },
+          2: {
+            why: `幼兒園見習、寒暑假營隊或托嬰實習中實際帶過幾歲班級，最能反映現場成熟度。`,
+            keywords: [`0–2歲托嬰／2–6歲幼兒園實習`, `班級常規建立案例`, `自製特色教具作品集`, `早療或特教陪伴經驗`]
+          },
+          3: {
+            why: `每個園所教育理念不同（蒙氏、華德福、雙語、主題式），必須先做功課展現認同。`,
+            keywords: [`園所教育理念與作息`, `師生比與搭班模式`, `親子活動設計特色`, `公共托育 vs 私立園所差異`]
+          },
+          4: {
+            why: `幼兒意外碰撞、咬人或突發哭鬧是日常，面試官看你能否「先安全安撫、再透明回報」。`,
+            keywords: [`擦傷碰撞緊急處置`, `隔離其他幼兒視線安撫`, `第一時間如實通知家長`, `情緒崩潰幼兒轉移注意力`]
+          },
+          5: {
+            why: `親師溝通與兩位搭班老師的默契，往往決定這份工作能否長久做得開心。`,
+            keywords: [`正向三明治親師溝通`, `與主帶班老師分工補位`, `聯絡簿書寫溫度與重點`, `同理焦慮新手父母`]
+          },
+          6: {
+            why: `活動冷場或常規管不住孩子時，如何不靠吼叫而是調整節奏與教具，展現專業度。`,
+            keywords: [`教案冷場即時調整`, `正向管教取代指責`, `觀察記錄幼兒行為原因`, `與搭班檢討帶班盲點`]
+          },
+          7: {
+            why: `幼教現場重視穩定度，家長不喜歡孩子一直換老師，需展現投入熱忱與紓壓能力。`,
+            keywords: [`長期陪伴孩子成長成就感`, `情緒自我覺察與紓壓`, `在職進修特教／感統意願`, `團隊互助精神`]
+          },
+          8: {
+            why: `反問園所的班級搭班分工與緊急事件通報流程，顯示你非常重視幼兒安全與團隊合作。`,
+            keywords: [`主帶與副帶分工機制`, `親師溝通平台規範`, `穿著輕便整潔好蹲姿`, `準備教具或活動簡歷`]
+          }
+        },
+        scenarios: [
+          {
+            type: `危機應變題`,
+            title: `幼兒遊戲碰撞受傷與家長溝通`,
+            question: `自由遊戲時間，兩位中班幼兒因為搶同一台積木車發生推擠，其中一位額頭撞到桌角紅腫大哭，現場還有其他十幾位孩子，你當下怎麼處理並向家長交代？`,
+            hrIntent: `測試幼保最重要的「雙線處置能力」：同時照顧受傷孩子與穩住全班安全，並且堅持「誠實通報、不隱瞞、檢討環境」的親師原則。`,
+            ng: `「我會趕快叫那個推人的小朋友道歉，然後擦個藥，放學再看情況決定要不要跟家長講。」（忽略全班安全與延遲誠實告知）`,
+            ok: `「（S）實習時曾遇大肌肉活動兩名幼兒搶球碰撞跌倒。（T）我須確保傷勢處置、全班秩序與家長信任三者兼顧。（A）我先示意搭班老師協助帶開其他幼兒繼續進行活動，自己立即蹲下安撫受傷孩子並檢查是否有意識異常，隨即冰敷並依園所規定拍照記錄；同時引導另一位孩子理解輪流規則。接著主動致電家長如實說明經過與目前精神狀況，並檢視桌角防撞條是否需加強。（R）家長感謝我們第一時間透明聯繫且孩子隔天情緒穩定。（R後續）全班也一起重溫了安全遊戲規則。」`,
+            draft: {
+              s: `在幼兒園小班實習的角落時間，兩位孩子為了搶廚房組鍋子推擠，其中一位嘴角不小心撞到櫃子邊緣紅腫哭泣。`,
+              t: `我的任務是立即安撫傷者檢查口腔、維持其餘 14 位幼兒安全，並建立家長信任。`,
+              a: `我立刻請主帶老師接手其餘孩子進行手指謠轉移注意，自己抱著受傷幼兒檢視無出血後帶往保健室冰敷；接著請另一位孩子先冷靜再一起談輪流；放學前我先以電話搭配傷口照向家長完整說明事情始末與園所後續預防作法。`,
+              r: `家長不僅沒有責怪，反而肯定實習老師反應冷靜、溝通透明。`,
+              refl: `我學會意外發生時「先安撫與檢查、誠實第一時間告知」永遠是最好的親師保護傘。`
+            }
+          },
+          {
+            type: `親師溝通題`,
+            title: `家長要求超齡學科或過度焦慮`,
+            question: `一位小班家長在接送時焦急向你反映：「別家幼兒園都開始寫注音了，為什麼你們每天都在玩遊戲？是不是沒在教？」你怎麼回應？`,
+            hrIntent: `評估你對幼教專業價值的自信度——能否同理家長對未來的焦慮，同時用淺顯具體的例子讓家長看見「遊戲背後的學習能力」。`,
+            ng: `「我們園所的理念本來就是快樂玩，太早寫字對小孩手部不好，你不喜歡可以換園所。」（說教且對立）`,
+            ok: `「（S）曾遇家長擔心孩子只顧著玩積木會跟不上大班銜接。（T）我要先同理焦慮，再具體轉譯『玩中學』的發展價值。（A）我先肯定媽媽很關心孩子的學習進度，再拿出這週孩子在建構區與生活自理的觀察照片，具體說明抓握夾子與積木分類其實是在訓練手眼協調與前書寫肌肉，同時說明園所循序漸進的語言繪本閱讀規劃。（R）媽媽看完觀察紀錄後放心許多，還主動詢問在家能怎麼陪讀繪本。」`,
+            draft: {
+              s: `托育實習結束前的親師座談，一位家長私下問我孩子在班上好像每天都在玩黏土和搬豆子，擔心認知發展落後。`,
+              t: `我需要用具體可見的觀察證據，讓家長了解精細動作對日後握筆與專注力的重要性。`,
+              a: `我先點頭認同家長對學習基礎的重視，再展示孩子這兩個月串珠與捏黏土的成果，解釋小肌肉發展還沒成熟前硬寫字容易產生挫折，並分享孩子在團體聽故事時專注時間已經拉長。`,
+              r: `家長露出安心笑容，後續聯絡簿互動變得更積極正向。`,
+              refl: `「用孩子的具體進步照片說話」比背誦幼教理論更能讓家長聽進去。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `教案冷場或帶班失控經驗`,
+            question: `請分享一次你設計的活動或教案在現場帶領時，孩子反應不如預期或秩序失控的經驗，你當下與事後怎麼調整？`,
+            hrIntent: `看教保人員的現場彈性與觀察力——會不會死背教案，還是懂得讀懂孩子的反應並修正策略。`,
+            ng: `「那群小朋友那天太皮了都不聽話，所以我只好草草把流程講完。」（推卸給孩子）`,
+            ok: `「（S）首次在實習班級試教大團體繪本延伸手作，講解規則超過 10 分鐘導致孩子坐不住開始聊天。（T）我須立即挽回專注力並讓活動順利完成。（A）我當下馬上暫停口頭講解，改用動物模仿拍手歌把孩子拉回注意力，並把原本複雜的四步驟剪貼簡化為分組示範、兩兩操作。（R）最後全班順利完成作品且互動熱烈。（R反思）事後我記錄下幼兒專注極限約 5–7 分鐘，之後設計活動一定先做實體範例並分段講解。」`,
+            draft: {
+              s: `專題試教時，我設計了一款認識四季的水果配對遊戲，但因為卡片字太小、規則講太久，中班孩子開始在地上滾動不專心。`,
+              t: `我必須在 1 分鐘內拉回全班注意力，並調整出適合孩子理解的玩法。`,
+              a: `我立刻收起冗長口述，直接戴上水果頭飾用身體動作猜謎引起好奇，並把規則改成兩人一組接力找圖卡，讓每個孩子不用乾等太久。`,
+              r: `全場笑聲不斷，指導老師課後回饋我臨場改版反應非常果斷。`,
+              refl: `教案是死的，孩子是活的；減少等待時間、多用視覺與肢體線索，是我學到最寶貴的一課。`
+            }
+          }
+        ]
+      },
+      cs: {
+        id: `cs`,
+        name: `資訊科系`,
+        shortTag: `軟體開發・MIS網管・AI應用`,
+        univFocus: `大學資訊生可著重「系統架構設計、演算法效率、Git 版本控管協作與產學專題中的技術選型取捨」。`,
+        fiveFocus: `五專資工／資管生極具實務與職場適應優勢，面試時請凸顯「實習維運經驗、技術證照、能快速上手開發工具與實際解決現場 Bug 的執行力」。`,
+        centerGoal: {
+          univ: `具備紮實邏輯、技術選型思考與跨團隊協作力的工程開發者`,
+          five: `實作經驗豐富、熟悉開發流程且能迅速解決現場問題的即戰力技術夥伴`
+        },
+        mandalaTips: {
+          1: {
+            why: `技術部門不看空泛形容「熟悉多種語言」，而是看你真正在專案用過什麼、解決什麼。`,
+            keywords: [`程式語言與框架（如 JS/Python/Java）`, `Git 協作與 API 串接`, `資料庫設計（SQL/NoSQL）`, `雲端／Linux／資安基礎`]
+          },
+          2: {
+            why: `畢業專題、GitHub Repo、實習或競賽作品，是證明你會寫出可運行系統的最佳證據。`,
+            keywords: [`畢業專題個人負責模組`, `GitHub 程式碼與 README`, `自動化腳本／小工具開發`, `效能優化或架構重構紀錄`]
+          },
+          3: {
+            why: `不同公司規模技術棧差異大，展現你對公司產品與架構的觀察能大幅拉開差距。`,
+            keywords: [`公司主力產品與技術棧`, `前端／後端／全端／MIS 職責`, `開發團隊敏捷（Scrum）流程`, `AI 工具輔助開發規範`]
+          },
+          4: {
+            why: `需求臨時變更或上線前出 Bug 是工程日常，主管看重你的拆解問題與風險控管力。`,
+            keywords: [`Bug 定位與 Log 追蹤步驟`, `需求急變時 MVP 範圍取捨`, `Rollback 備援方案`, `壓力下不硬改破壞主線`]
+          },
+          5: {
+            why: `寫程式不只是對電腦，還要跟 PM、UIUX 與組員對齊 API 規格與進度。`,
+            keywords: [`API 文件溝通（Swagger）`, `Code Review 接受建議`, `非技術人員白話解釋技術限制`, `協助卡關組員 Debug`]
+          },
+          6: {
+            why: `遇到從沒用過的新技術或卡關三天的 Bug，你如何查資料、做最小驗證實驗？`,
+            keywords: [`官方文件閱讀習慣`, `最小可重現範例（MRE）`, `架構缺陷復盤重構`, `避免複製貼上不理解的 AI 程式碼`]
+          },
+          7: {
+            why: `資訊技術更迭極快，面試官最怕「停止學習」的工程師，需展現好奇心與技術深度。`,
+            keywords: [`技術部落格或學習筆記`, `近期研究的技術趨勢`, `從使用者需求思考工程價值`, `五專／大學實作專案延伸`]
+          },
+          8: {
+            why: `反問團隊的 Code Review、測試覆蓋率與技術債處理方式，會讓工程主管眼睛一亮。`,
+            keywords: [`開發流程與 CI/CD 環境`, `新人首月接手專案範疇`, `技術債與新功能平衡`, `攜帶筆電展示作品集架構圖`]
+          }
+        },
+        scenarios: [
+          {
+            type: `危機應變題`,
+            title: `交付前嚴重 Bug 或需求突變`,
+            question: `畢業專題發表（或實習系統上線）前兩天，突然發現一個影響核心流程的嚴重 Bug，同時另一位組員的功能也還沒串接完，你會如何排定優先順序並解決？`,
+            hrIntent: `軟體主管最重視「問題拆解（Triage）與風險止血能力」——不盲目熬夜亂改，而是懂得先定位根因、降級或切分 MVP 確保如期交付。`,
+            ng: `「我會叫大家通宵一起重寫整個模組，死撐也要把全部功能做完。」（缺乏風險控管與溝通回報）`,
+            ok: `「（S）畢業專題 Demo 前 48 小時，結帳串接 API 在高併發測試時偶發超時失敗。（T）我負責後端主導，必須在有限時間確保主流程穩定展示。（A）我先用最小測試案例重現問題並看 Log，定位出資料庫連線未釋放的瓶頸；同步向組員與指導老師回報狀況，決定先暫時延後次要的報表匯出功能，集中人力修正連線池設定並加上重試機制與備援資料快取。（R）系統在 Demo 當天連續 50 次測試零失敗，成功完成發表。」`,
+            draft: {
+              s: `資管專題展前三天，前端突然無法正常接收後端傳回的即時通知資料，導致整個訂單狀態畫面卡住。`,
+              t: `我是後端主要開發者，要在 24 小時內找出斷點並讓核心購物流程正常運作。`,
+              a: `我先用 Postman 單獨測試 API 回傳格式，確認後端資料正確但 CORS 與 WebSocket 斷線未重連；接著我先實作穩定的輪詢備援方案確保功能可用，再與前端組員對齊錯誤處理邏輯，並先凍結非核心 UI 動畫修改。`,
+              r: `隔天整合測試一次通過，展覽當天 120 多位師生試用完全沒有崩潰。`,
+              refl: `緊急時刻「先讓系統穩定可用（Fallback），再求完美」比追求複雜寫法更重要。`
+            }
+          },
+          {
+            type: `團隊協作題`,
+            title: `技術選型分歧與組員進度落後`,
+            question: `專案合作時，你與組員對技術框架選擇意見不同，或者發現有組員進度嚴重落後影響整體串接，你怎麼處理？`,
+            hrIntent: `觀察工程溝通情商：是否能用客觀基準（學習曲線、開發時程、維護性）理性討論，而非技術傲慢或放任不管。`,
+            ng: `「他寫太慢又不聽我的，最後我就乾脆自己把他的份全部重寫完。」（獨行俠且無助團隊協作）`,
+            ok: `「（S）實習團隊在後台專案對狀態管理工具意見僵持，且前端進度延遲三天。（T）我的目標是在不傷和氣下統一架構並追回時程。（A）我整理了一份 10 分鐘比較表，列出兩種方案在團隊熟悉度與兩週交付期內的風險；達成共識後，我進一步了解落後組員卡在認證權限邏輯，主動與他 Pair Programming 半天拆解成小任務。（R）該模組如期於當週五合併主線，整體專案準時上線。」`,
+            draft: {
+              s: `大四專題一開始，組員想用完全沒碰過的新框架重頭開發，但我擔心四個月交期內來不及串接，雙方僵持不下。`,
+              t: `我需要找出讓大家信服的客觀評估依據，並確認後續開發進度可控。`,
+              a: `我建議雙方各自花一天做一個包含登入與列表的極簡原型（POC），比較學習文件完整度與除錯速度；結果新框架確實卡關很多，大家一致同意改用成熟方案，並由我整理好專案起始模板給全組使用。`,
+              r: `我們省下近兩週摸索時間，成為全系第一組完成系統部署的團隊。`,
+              refl: `用「極簡原型實測」代替空口爭論，是工程團隊達成共識最有效率的方法。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `Debug 卡關或架構設計檢討`,
+            question: `請分享一次你在寫程式或維護系統時，卡關最久或事後發現當初架構設計有重大缺陷的經驗。`,
+            hrIntent: `檢視「真實動手深度」與學習方法（馬斯克的誠實探測器）：真正寫過的人，能清楚講出卡在哪個函式、怎麼查錯與重構收穫。`,
+            ng: `「我記不太清楚了，反正後來問 AI 複製貼上就突然好了。」（未理解原理）`,
+            ok: `「（S）開發選課輔助系統時，查詢速度在資料量過千筆後飆升到 6 秒。（T）必須將查詢回應壓在 500 毫秒內。（A）一開始我懷疑是伺服器效能，後來開 SQL 執行計畫才發現我寫了 N+1 查詢迴圈且忘記建複合索引；我改用 JOIN 一次撈取並針對常查欄位建立索引，同時寫了壓力測試腳本驗證。（R）查詢時間從 6 秒降到 85 毫秒，改善幅度超過 98%。（R反思）我學到寫功能前必須先看資料量級與執行計畫，不能只求本地端跑得動。」`,
+            draft: {
+              s: `在實習公司協助撰寫每日報表匯出腳本時，本地端測試都很正常，但放上測試機跑正式資料卻直接記憶體溢位當掉。`,
+              t: `我需要找出記憶體暴增原因，讓萬筆資料報表能在限額內穩定產出。`,
+              a: `我分析記憶體快照後發現自己一次把全部資料庫紀錄載入陣列轉換；於是我重構為分批串流讀取（Chunking/Streaming），每處理 500 筆就寫入檔案並釋放變數。`,
+              r: `記憶體占用從 1.8GB 降到 120MB，腳本後來被部門正式採用為排程工具。`,
+              refl: `這讓我養成「寫任何迴圈都要思考資料規模上限」的習慣，也學會先壓測再上線。`
+            }
+          }
+        ]
+      },
+      ba: {
+        id: `ba`,
+        name: `企管科系`,
+        shortTag: `專案行銷・儲備幹部・人資營運`,
+        univFocus: `大學企管生可強調「五力／市場調研分析、數據報表判讀、商業簡報提案與跨部門專案統籌能力」。`,
+        fiveFocus: `五專企管生具有實務導向優勢，面試時請凸顯「實習與打工累積的第一線顧客洞察、行政執行精準度、Excel 實務處理速度與高配合度」。`,
+        centerGoal: {
+          univ: `能以數據分析問題並推動跨團隊落地的商業營運人才`,
+          five: `具備一線營運手感、強執行力與細心協調能力的實務商管夥伴`
+        },
+        mandalaTips: {
+          1: {
+            why: `企管面試最怕「什麼都懂一點卻沒專長」，必須把抽象管理詞轉成具體商業工具力。`,
+            keywords: [`Excel 樞紐與數據分析`, `企劃撰寫與簡報提案`, `專案進度控管（甘特圖）`, `數位行銷／CRM／ERP 基礎`]
+          },
+          2: {
+            why: `商業競賽、系學會財務長、實習專案或打工改善業績經驗，都是極佳證明。`,
+            keywords: [`商業企劃競賽名次`, `社團贊助談判金額`, `門市打工營收提升實例`, `產學合作調查報告`]
+          },
+          3: {
+            why: `企業最看重你是否真的理解他們的商業模式（B2B/B2C 怎麼賺錢、近期策略）。`,
+            keywords: [`公司主力營收來源`, `產業競爭對手差異`, `應徵部門目標 KPI`, `近期新聞與轉型動向`]
+          },
+          4: {
+            why: `市場變化快，企管人才常面臨資料不齊全或預算有限時仍須做出可行決策。`,
+            keywords: [`資訊不完整下的風險評估`, `預算被砍時的替代方案`, `急件專案拆解時程`, `客訴與危機公關回應`]
+          },
+          5: {
+            why: `企管人常扮演橋樑（業務 vs 研發、行銷 vs 財務），無職權影響力是加分關鍵。`,
+            keywords: [`跨部門利益對齊`, `向上管理匯報技巧`, `說服反對意見的數據證據`, `會議結論追蹤落地`]
+          },
+          6: {
+            why: `行銷活動成效不好或企劃被打槍時，能不能冷靜看轉換漏斗找原因？`,
+            keywords: [`ROI／轉換率不如預期復盤`, `A/B Test 修正假設`, `坦承估算盲點`, `建立標準作業檢核`]
+          },
+          7: {
+            why: `企管出路廣（行銷、人資、PM、業務），面試官最怕你回答「什麼都可以」，須展現清晰方向。`,
+            keywords: [`明確鎖定單一職能深耕`, `短期上線貢獻規劃`, `五專／大學實務轉化`, `商業敏感度養成`]
+          },
+          8: {
+            why: `反問職缺前 6 個月的成功標準與目前最大商業瓶頸，展現商業思維深度。`,
+            keywords: [`前半年關鍵績效指標`, `團隊跨部協作痛點`, `商業邏輯清晰簡潔`, `正式商務服裝禮儀`]
+          }
+        },
+        scenarios: [
+          {
+            type: `跨部門協調題`,
+            title: `立場不同時的說服與推動`,
+            question: `在沒有主管職權的情況下，你負責推動一個跨部門（或跨組別）專案，但設計端與業務／活動端意見僵持不下，進度延誤，你會如何打破僵局？`,
+            hrIntent: `檢驗企管核心能力「無權力領導（Influence without Authority）」——能否找到雙方共同目標並用方案化解對立。`,
+            ng: `「我會直接去找指導老師或主管裁決，叫設計端配合趕快做一做。」（推卸協調責任且製造敵對）`,
+            ok: `「（S）系上聯合招商企劃中，美宣組堅持高質感排期兩週，但公關組急需三天內提案。（T）我須確保如期送件且不犧牲品牌形象。（A）我先分別與兩位組長 1 對 1 釐清真正卡點，發現公關組首波只需核心 3 頁簡介而非完整手冊；於是我在協調會提案將產出拆為『Phase 1 極簡提案頁（3 天交付）』與『Phase 2 完整手冊（10 天交付）』。（R）雙方立刻達成共識，不僅準時寄出贊助信，最後募得經費比去年多出 35%。」`,
+            draft: {
+              s: `企業實習協助週年慶檔期時，行銷部想加碼限時免運，但倉儲物流端擔心爆單堅決反對。`,
+              t: `我擔任專案窗口，必須在兩天內提出兼顧業績衝刺與出貨負荷的可行方案。`,
+              a: `我先向倉儲調出過去三個月每日最大包貨上限數據，再跟行銷確認主要導流時段；最後設計出「分流預購＋滿額分批出貨」折衷辦法，並主動協助製作公告圖卡降低客服壓力。`,
+              r: `兩部門主管都同意試辦，該檔期業績成長 28% 且出貨延遲率維持在 2% 以下。`,
+              refl: `協調不是要誰讓步，而是用客觀數據把「全有或全無」拆成可執行的折衷選項。`
+            }
+          },
+          {
+            type: `數據與不確定決策`,
+            title: `資訊不完整下做判斷`,
+            question: `請分享一次你需要在時間很趕、手邊資料又不夠完整的情況下，快速做出商業或活動決策的經驗。`,
+            hrIntent: `評估邏輯思維與行動勇氣：在 70% 資訊下如何找替代指標做小規模驗證，並控制最壞風險。`,
+            ng: `「既然資料不夠我就憑直覺選一個順眼的方案賭賭看。」（毫無風險評估）`,
+            ok: `「（S）實習期間接手新社群通路測試，只剩五天決定主推品項但缺少歷史點擊數據。（T）需在有限預算選出轉換率最高的商品。（A）我先抓出線下門市近三個月回購率最高的前三名，再參考競品近期留言熱度，把預算切為 30% 做兩天小額貼文 A/B 測試，保留 70% 等數據出來再加碼。（R）最終點擊成本比平均低了 25%，並帶來 12 筆新客訂單。」`,
+            draft: {
+              s: `接手系學會畢業市集招商時，離截止只剩一週，但過去兩屆攤位價格與人流紀錄全部遺失。`,
+              t: `我必須在 48 小時內訂出合理攤位定價，確保能打平場地租金又能順利招滿 20 攤。`,
+              a: `我立即實地訪查鄰近兩所大學近期市集定價，並快速發問卷問 10 位曾擺攤的學長姐意願價格區間；再把攤位分為早鳥標準位與黃金轉角位測試市場水溫。`,
+              r: `5 天內成功招滿 22 攤，活動結算還盈餘 15% 回饋系學會基金。`,
+              refl: `缺資料時「快速一手訪談＋分批試水溫」能把盲目猜測的風險降到最低。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `企劃成效不如預期復盤`,
+            question: `請分享一次你主導的企劃、行銷活動或專案，最終數據不如預期的經驗，你怎麼分析原因與改進？`,
+            hrIntent: `看你是否具備「結果導向與數據復盤（Post-mortem）」思維，而非只看苦勞。`,
+            ng: `「我已經發了很多傳單也很努力宣傳了，可能是大家剛好那幾天都沒空吧。」（缺乏漏斗檢討）`,
+            ok: `「（S）大學時企劃職涯講座，目標報名 80 人但開講前五天只有 22 人。（T）我要找出轉換瓶頸並搶救報名數。（A）我檢查宣傳漏斗後發現海報點擊多但表單跳出率高，原來是報名表欄位太多且未點出學長姐內推福利；我立刻把表單縮減為 3 欄並改寫貼文痛點標題，加上請各班代重點轉發。（R）最後共吸引 74 人出席，滿意度達 4.6/5 分。（R反思）我學到『每天追轉換率指標』比發完海報乾等更關鍵。」`,
+            draft: {
+              s: `在電商實習企劃父親節檔期活動時，上線前三天的加購轉換率只有預期的四成。`,
+              t: `我需要找出阻礙下單的原因並在一週內拉高轉換成效。`,
+              a: `我比對網頁熱點與客服紀錄後，發現消費者不確定禮盒配送能否在節日前準時送達；我立刻跟主管提議把「保證到貨倒數標示」放到結帳按鈕上方，並調整首圖文案。`,
+              r: `後四天轉換率回升至原先預期的 115%，整檔業績順利達標。`,
+              refl: `從那之後我做任何企劃都會先問自己：「使用者最後一步卡關的疑慮是什麼？」`
+            }
+          }
+        ]
+      },
+      hospitality: {
+        id: `hospitality`,
+        name: `餐旅科系`,
+        shortTag: `飯店前廳・餐飲管理・旅宿服務`,
+        univFocus: `大學餐旅生可強調「服務流程（SOP）優化、客訴根本原因分析、外語接待能力與儲備幹部營運管理視野」。`,
+        fiveFocus: `五專餐旅生通常具備紮實的飯店／餐廳一年校外實習資歷，面試時請主打「外場／房務高壓環境適應力、高情商應變力與對現場細節的敏銳度」。`,
+        centerGoal: {
+          univ: `兼具現場溫度、服務管理邏輯與跨文化溝通力的餐旅儲備人才`,
+          five: `實習歷練完整、抗壓親切且能立即上線穩住現場的餐旅即戰力`
+        },
+        mandalaTips: {
+          1: {
+            why: `餐旅業看重真實現場體力與服務技術，外語檢定與食品安全證照更是連鎖品牌門檻。`,
+            keywords: [`餐飲服務／飲調／中餐證照`, `TOEIC／日語日常接待`, `PMS 訂房系統／POS 操作`, `HACCP 衛生安全觀念`]
+          },
+          2: {
+            why: `星級飯店或知名餐飲實習期間，最看重你處理過什麼棘手客人與跨班別表現。`,
+            keywords: [`大三／五專校外全年實習`, `VIP 接待與客訴化解`, `尖峰翻桌率協作`, `主管或顧客公開表揚紀錄`]
+          },
+          3: {
+            why: `先做功課了解該飯店／餐飲集團的品牌調性、主打客群與近期開幕計畫，展現服務熱忱。`,
+            keywords: [`品牌服務精神與客群定位`, `近期新館／新菜單動態`, `輪班／假日排班配合度`, `海內外輪調發展意願`]
+          },
+          4: {
+            why: `出餐塞車、訂房重複、餐點灑漏等現場突發，全靠你的情緒穩定與即時補救。`,
+            keywords: [`客訴黃金五步驟（傾聽致歉補償）`, `內外場塞車分流安撫`, `超賣訂房升等協調`, `緊急醫療或酒醉客處理`]
+          },
+          5: {
+            why: `餐旅是高度團隊作戰，外場、內場廚師、房務與新進工讀生之間的補位至關重要。`,
+            keywords: [`內外場高峰溝通禮貌`, `主動眼神補位不抱怨`, `帶領新進工讀生動線`, `交接班備品與特殊客需求`]
+          },
+          6: {
+            why: `誰在餐旅實習沒打破過盤子或送錯餐？關鍵是你怎麼收尾、並防止下次再錯。`,
+            keywords: [`送錯餐即時補救方案`, `建立桌號／過敏原雙重確認`, `被客人指責後快速調適情緒`, `留存客訴筆記學習`]
+          },
+          7: {
+            why: `餐旅業流動率高，主管極度看重你是否真愛「與人互動」以及抗壓續航力。`,
+            keywords: [`服務帶來的真實成就感`, `長期朝領班／襄理發展`, `站立與快節奏體力調適`, `五專實習留任／轉正優勢`]
+          },
+          8: {
+            why: `乾淨整潔的儀容、微笑眼神、挺拔站姿與誠懇語氣，進門前 10 秒就已經在面試了。`,
+            keywords: [`新人培訓與輪調路徑`, `團隊旺季人手支援機制`, `儀容服裝合身整潔`, `微笑與眼神交流`]
+          }
+        },
+        scenarios: [
+          {
+            type: `危機應變題`,
+            title: `尖峰塞車爆單與顧客大聲抱怨`,
+            question: `週六晚餐尖峰時段，廚房出餐嚴重塞車，一桌重要客人已經等了 35 分鐘主菜還沒上，客人站起來大聲抱怨影響周邊氣氛，你會如何處理？`,
+            hrIntent: `餐旅最經典的壓軸考題：看你是否懂得「先將客人情緒抽離公開現場、真誠致歉不找藉口、給出明確時間承諾與小額補救授權」。`,
+            ng: `「我會跟客人說今天週末客滿廚房真的很忙，請他再稍微等一下下就好。」（推給廚房＋空洞承諾「一下下」最火上加油）`,
+            ok: `「（S）實習外場曾遇假日婚宴併餐導致散客主菜延誤 30 分鐘。（T）我須立刻降溫現場氣氛並確認正確出餐時間。（A）我先微笑上前誠懇致歉不推責，快速向內場主廚確認精準剩餘 8 分鐘出餐，回桌清楚告知具體時間，並依領班授權先送上招待開胃小點與飲品，同時留意周邊桌次安撫。（R）該桌客人消氣並感謝我們的誠意與精準回報，結帳時特別向領班稱讚我的應對。（R後續）我也在結算後向團隊建議尖峰前先預警點餐等候時間。」`,
+            draft: {
+              s: `在星級飯店自助餐廳實習時，假日現場排隊客人多且補餐速度慢，一位家庭客人對著取餐台抱怨等不到現切牛排。`,
+              t: `我的任務是立即安撫該位貴賓不讓情緒蔓延，並盡快協調出餐。`,
+              a: `我先誠懇致歉並引導客人回到座位休息，立即向主廚確認下一爐出餐還需 6 分鐘；我先送上兒童餐具與飲品照顧他們的小孩，並親自於 6 分鐘後將剛出爐的牛排優先端到桌邊服務。`,
+              r: `客人非常滿意這種被重視的感受，臨走前還寫了顧客讚美卡。`,
+              refl: `客訴最怕「沒給明確時間」，只要給出準確分鐘數並做到，焦慮就少了一半。`
+            }
+          },
+          {
+            type: `團隊補位題`,
+            title: `尖峰時段帶領出錯的新進工讀生`,
+            question: `餐期最忙的時候，一位剛來一週的工讀生一直送錯桌或忘記補水，內場又催著出餐，你如何在不傷和氣下即時處理？`,
+            hrIntent: `評估領班／儲備幹部潛質：在忙亂中能冷靜拆分簡單任務給新人、先救火再檢討，而不是當眾發脾氣。`,
+            ng: `「你連這個都不會喔，站旁邊不要動我來做就好！」（當眾指責讓團隊氣氛崩潰）`,
+            ok: `「（S）實習後期曾與兩位剛報到的工讀生搭班週日午宴。（T）須維持出餐正確率同時幫助新人穩住節奏。（A）我當下先簡短鼓勵他別慌，立即把複雜的點菜收銀先接回自己手上，明確指派他單一且容易成功的任務——專心看顧 A 區補水與收空盤；餐期結束後再帶他對照桌號圖。（R）當天零送錯單且準時翻桌兩輪，那位工讀生下週也明顯上手許多。」`,
+            draft: {
+              s: `在咖啡廳打工遇假日午後爆單，新同事因為緊張連續打錯兩杯飲料配方且開始手忙腳亂。`,
+              t: `我必須在 10 分鐘內消化積壓訂單，同時避免新人崩潰離職。`,
+              a: `我用平穩語氣拍拍他肩膀說沒事我來接手吧台製作，請他先專心負責出杯喊號與打包外帶袋，把工作切換成單一流程；打烊後再陪他複習糖漿壓頭比例。`,
+              r: `半小時內順利消化完 25 張積單，後來我們成為店裡默契最好的搭檔。`,
+              refl: `忙亂時給新人「單一明確的小任務」，是讓團隊立刻恢復戰力的最佳方法。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `送錯餐或訂位疏忽的彌補`,
+            question: `請分享一次你在實習或服務現場因為自己疏忽犯錯（例如忘記備註過敏原、訂房日期錯誤、送錯餐）的經驗。`,
+            hrIntent: `看你面對服務業失誤的誠實度、補救誠意與後續防錯系統建立。`,
+            ng: `「因為客人講話太小聲我才沒聽到他不吃牛肉，還好後來有換掉。」（缺乏反思）`,
+            ok: `「（S）初期外場實習曾誤將含堅果醬汁的沙拉送到對堅果輕微過敏的客人桌上。（T）幸好客人動筷前詢問，我須立刻止損補救並建立防呆。（A）我當下深感抱歉立即撤下整份餐點，親自請廚房使用獨立器具重製一份完全無堅果特調並送上水果盤致意；事後我養成凡遇過敏忌口，點單時必用紅筆圈選並口頭與出餐口雙重唱名確認。（R）該桌客人原諒了疏忽，後續整年實習我負責的特殊飲食零失誤。（R反思）這讓我體會飲食安全無小事，再忙也不能省去唱名核對。」`,
+            draft: {
+              s: `在飯店櫃檯實習接聽電話訂房時，因同音字沒再拼字確認，導致客人到場時發現系統姓名與刷卡登記不符差點無法快速入住。`,
+              t: `我必須在現場 5 分鐘內解決入住卡關，並確保不再犯相同疏失。`,
+              a: `我先誠懇致歉請客人至大廳沙發稍坐並遞上迎賓茶，立即協同領班查核證件與訂單來源改寫備註，快速完成房卡製發；之後我自創電話訂房「姓氏拆字複誦＋Email 二次核對」清單貼在話機旁。`,
+              r: `客人順利入住，後續三個月我經手的 200 多筆電話訂房零錯誤。`,
+              refl: `細節確認多花 10 秒，就能省下現場 10 分鐘的危機處理。`
+            }
+          }
+        ]
+      },
+      ltc: {
+        id: `ltc`,
+        name: `長照科系`,
+        shortTag: `日照中心・居家照服・個案管理`,
+        univFocus: `大學長照生可強調「個案管理評估工具（CMS）、跨專業照顧計畫擬定、社區資源連結與高齡失智非藥物活動設計」。`,
+        fiveFocus: `五專長照／高齡相關科系實作紮實，面試時請凸顯「照顧服務員證照、安全翻身移位技術、陪伴長輩的真誠耐心與一線抗壓度」。`,
+        centerGoal: {
+          univ: `能整合跨專業資源並以人為本設計照顧計畫的長照新血`,
+          five: `熟悉照顧實務技巧、安全敏銳且富有溫度與耐心的長照一線夥伴`
+        },
+        mandalaTips: {
+          1: {
+            why: `長照人員認證（長照小卡）與照服員單一級技術士，決定你能否合法獨立服務與計算給付。`,
+            keywords: [`照服員單一級技術士`, `長照人員認證（長照小卡）`, `失智／身心障礙 20 小時培訓`, `翻身擺位與輔具安全操作`]
+          },
+          2: {
+            why: `日照中心、護理之家或居家服務實習經驗，最能看出你是否真的喜歡且適應與長輩相處。`,
+            keywords: [`日照／居服／機構實習`, `帶領長輩肌力或懷舊活動`, `個案功能評估練習`, `觀察長輩細微身心變化`]
+          },
+          3: {
+            why: `居家、社區日照、住宿型與個管 A 單位生態完全不同，需展現對該服務模式的了解。`,
+            keywords: [`長照 2.0 四包錢架構`, `機構理念（自律/自立支援）`, `服務區域與交通機動性`, `跨專業團隊（物理/職能/社工）`]
+          },
+          4: {
+            why: `失智長輩躁動遊走、跌倒預防或突發身體不適，是長照現場最常面臨的挑戰。`,
+            keywords: [`失智長輩幻覺安撫（不爭辯）`, `跌倒後意識評估與通報`, `拒食／拒絕沐浴引導技巧`, `維護長輩自尊與安全邊界`]
+          },
+          5: {
+            why: `長照不只照顧長輩，更要照顧「身心俱疲的家屬」，同理與溝通界線極為關鍵。`,
+            keywords: [`傾聽主要照顧者壓力`, `台語／客語親切溝通力`, `與照服員／護理師交班`, `明確溫和說明服務規範`]
+          },
+          6: {
+            why: `面對長輩功能退化或溝通卡關容易產生無力感，機構想看你如何調適並找到成就感。`,
+            keywords: [`無力感調適與團隊督導求助`, `活動參與度低時調整輔具`, `反思「替他做」與「陪他做」差異`, `職業傷害（護腰）防護意識`]
+          },
+          7: {
+            why: `長照領域缺工但更重視「真誠與穩定」，請清楚說明你投入長照的動機與長期規劃。`,
+            keywords: [`自立支援照護理念`, `從居服／照服往個管／督導發展`, `高齡產業熱情與使命感`, `細心觀察力`]
+          },
+          8: {
+            why: `反問團隊的督導支持機制與在職進修補助，顯示你重視專業永續成長。`,
+            keywords: [`個案研討與督導機制`, `服務案家交通與安全規範`, `穿著好活動整潔服裝`, `親切有禮的問候語氣`]
+          }
+        },
+        scenarios: [
+          {
+            type: `失智應變題`,
+            title: `失智長輩情緒躁動堅持回家`,
+            question: `在日照中心下午時段，一位中度失智症阿嬤突然情緒躁動，收拾包包堅持「我要回家煮飯給孫子吃，你們把我關在這裡」，你會怎麼安撫與引導？`,
+            hrIntent: `檢驗失智照護核心觀念——「不直接戳破現實、先肯定情緒、再巧妙轉移注意力到她熟悉有成就感的事」。`,
+            ng: `「阿嬤你忘記了喔？你孫子都長大在工作了，這裡是日照中心你要等到五點交通車才能回去啦！」（正面否定引發更大衝突）`,
+            ok: `「（S）日照實習時遇過阿公每到黃昏時刻就焦慮找鑰匙想騎車回家。（T）我須在不強行阻攔或爭辯下，安撫焦慮並確保他留於安全區。（A）我先蹲低與阿公同高，微笑肯定他說『阿公你真負責任怕家裡有事，但外面現在風大，先喝口溫茶等我一下好嗎？』接著遞上一籃毛巾請他以『以前做生意的經驗』幫我一起摺好分類，成功轉移他的專注力。（R）5 分鐘後阿公情緒平復還開心地幫忙摺完毛巾。（R後續）我也在交班記錄他的黃昏症候群觸發時段，建議下午提前安排手作任務。」`,
+            draft: {
+              s: `在失智據點實習的下午四點，一位阿嬤背起帆布包一直走向大門，著急說她如果不趕快回去煮晚飯會被先生罵。`,
+              t: `我要在不刺激阿嬤、不鎖門起衝突的情況下，安全引導她回到活動區並安定情緒。`,
+              a: `我先順著她的焦慮給予同理：「阿嬤你最顧家了，還好有你提醒！」接著輕扶她的手說外面正好在整修，請她先到廚房小幫手區幫我們挑一下待會點心要用的菜葉；同時請鄰近夥伴留意大門動態。`,
+              r: `阿嬤坐下挑菜十分鐘後就忘記要出門的事，還開心地跟我聊起她年輕時的拿手菜。`,
+              refl: `面對失智長輩，「進入他的世界、用角色肯定取代糾正」是最溫柔有效的安撫力量。`
+            }
+          },
+          {
+            type: `家屬溝通題`,
+            title: `家屬期望落差與專業邊界`,
+            question: `居家服務或機構照顧時，家屬質疑：「你們收費服務卻還是要長輩自己穿衣服、拿湯匙，是不是在偷懶？」你如何用專業理念溝通？`,
+            hrIntent: `評估你是否真正理解「自立支援（Empowerment）」價值，並能同理家屬怕長輩受苦的心態。`,
+            ng: `「現在政府與學會都是這樣規定的，全部幫他做他會退化得更快。」（缺乏同理且像在指責家屬不懂）`,
+            ok: `「（S）日照實習時曾遇女兒心疼中風爸爸拿湯匙手抖，誤以為老師沒幫忙餵飯。（T）我須化解誤會並讓女兒看見爸爸的微小進步。（A）我先誠懇感謝女兒對爸爸的疼愛與提醒，說明若只是為了省時間其實直接餵最快；接著邀請女兒現場看我們如何先固定防滑碗墊，讓爸爸練習自己舀起前五口再協助收尾，並對照上個月爸爸握力進步紀錄。（R）女兒看見爸爸自己吃到飯時露出的自信笑容，當場感動道歉並全力支持。」`,
+            draft: {
+              s: `居服實習陪同指導員到案家時，媳婦看到我們花 15 分鐘引導阿公自己慢慢扶助行器走到浴室而非直接用輪椅推，質疑我們效率太差。`,
+              t: `我要讓家屬明白「多花這 10 分鐘練習」對維持阿公下肢肌力與減輕家人未來照顧負擔的意義。`,
+              a: `我先同理媳婦希望省時省力的心意，再溫和解釋我們在旁全程護腰保護安全，保留阿公還能站立的肌力，才能避免半年後完全臥床需要兩人搬動；並約定一週後一起觀察阿公起身速度。`,
+              r: `媳婦聽懂這是為了減少長期臥床風險後，主動表示願意假日也一起配合練習。`,
+              refl: `長照溝通要把「專業術語」翻譯成「長輩與家屬未來的生活品質」。`
+            }
+          },
+          {
+            type: `挫折反思 STARR`,
+            title: `面對無力感或照顧失誤調適`,
+            question: `請分享一次在長照實習或服務時，遇到長輩極度抗拒合作、或對照顧效果感到挫敗的經驗，你如何克服？`,
+            hrIntent: `長照極考驗心理韌性與求助習慣——面試官希望看到你不會悶著頭硬撐，而是懂得向督導學習新技巧。`,
+            ng: `「那位長輩脾氣太怪了，不管怎麼哄都不領情，後來我就盡量少去那一床。」（逃避退縮）`,
+            ok: `「（S）初期居服見習遇一位長期臥床阿伯非常排斥擦澡，每次一靠近就揮手大罵。（T）既要維持清潔又要尊重身體界線，起初我非常挫敗。（A）我請教資深居服員並檢視家屬訪談，才發現阿伯過去是退伍軍人且極怕冷與突發觸碰；下次服務前我先開暖氣、預先溫熱毛巾，每次掀被前大聲清楚報備步驟，並改以聊他年輕軍旅生活分散焦慮。（R）第三次服務時阿伯不再抗拒，甚至主動問我下週幾點來。（R反思）我學到抗拒背後常藏著身體不適或尊嚴不安，慢下來觀察比急著完成流程更重要。」`,
+            draft: {
+              s: `實習帶領團體懷舊活動時，有一位長輩全程閉眼不語，結束後還說「這很無聊」，讓我當下非常受傷。`,
+              t: `我希望能找出讓內向或退縮長輩願意安心參與的方法。`,
+              a: `課後我向督導社工請教並查詢個案背景，發現那位爺爺聽力退化嚴重又不好意思說；隔週我刻意坐到他聽力較好的右耳旁、放慢語速並多準備大字圖片一對一遞給他看。`,
+              r: `隔週活動中爺爺終於點頭笑著指認出老照片裡的街景，還跟旁邊長輩聊了起來。`,
+              refl: `很多時候長輩不是「不合作」，而是「沒聽清楚或感官退化感到孤單」，這成為我日後設計輔具的第一考量。`
+            }
+          }
+        ]
+      }
+    };
+
+    const MANDALA_SLOTS = [
+      { id: 1, label: `專業證照與技能`, phase: `能力驗證` },
+      { id: 2, label: `實習・專題實績`, phase: `過往證據` },
+      { id: 3, label: `機構動機與研究`, phase: `目標對焦` },
+      { id: 4, label: `高壓與突發應變`, phase: `危機處理` },
+      { id: 0, label: `核心錄取定位`, phase: `CENTER` },
+      { id: 5, label: `團隊溝通與衝突`, phase: `協作關係` },
+      { id: 6, label: `挫折反思與成長`, phase: `STARR 韌性` },
+      { id: 7, label: `職涯定位與學習`, phase: `長期潛力` },
+      { id: 8, label: `反問與現場禮儀`, phase: `主動訊號` }
+    ];
+
+    const COMMON_QA_DATA = [
+      {
+        q: `1. 請先花 1–3 分鐘自我介紹。`,
+        hrGoal: `不是重背一次履歷流水帳！面試官想在 90 秒內聽懂「你是誰、你有什麼與這份工作相關的亮點、你能帶來什麼價值」。`,
+        formula: `三段式架構：【開頭定錨 20s】科系學歷＋一句話專業標籤（如「具備一年急診與內科實習經驗的護理應屆畢業生」）→【核心實績 60s】用 1 個精簡 STAR 案例講述實習/專題中解決的問題與量化成果 →【結尾連結 20s】為何選擇貴機構，以及入職後能最快上手的貢獻。`
+      },
+      {
+        q: `2. 你沒有正職工作經驗（或你是五專／跨領域背景），憑什麼勝任？`,
+        hrGoal: `新鮮人面試最常被測試的信心題。重點是「千萬別主動道歉或自貶（不要說『雖然我沒經驗⋯⋯』）」，而是把實習、打工、社團、專題轉譯為可轉移能力。`,
+        formula: `【五專生答法】強調「五專實務課程比重高且最後一年完整實習，我已實際在現場經歷過輪班/客訴/實作流程，比同齡人更早適應職場節奏。」【大學生答法】強調「畢業專題的系統拆解與跨組協調，加上實習期間從零學習並產出具體成果的快速上手能力。」`
+      },
+      {
+        q: `3. 你的優點和最大的缺點是什麼？`,
+        hrGoal: `評估「自我覺察與誠實度」。優點要搭配實例佐證；缺點最忌諱講「我太追求完美」這種假缺點，或直接自爆影響工作底線的致命傷（如「我不擅長準時」）。`,
+        formula: `【成對回答法】挑選一個「真實但正在改善、且不違反核心職責」的小缺點（例如：初期容易想把細節全攬在自己身上導致時程變緊）＋ 已經採取的具體改善機制（例如：現在我學會使用檢核清單並在執行前先與團隊對齊優先順序，目前已能準時交付）。`
+      },
+      {
+        q: `4. 為什麼想來我們公司／醫院／機構？`,
+        hrGoal: `測試「投履歷是否亂槍打鳥」以及事前準備度。回答太籠統（如「貴公司制度很好、離家近」）會讓面試官覺得留任風險高。`,
+        formula: `從三個層次切入：① 機構近期動向或服務特色（證明你做過官網與新聞功課）② 你的科系實作背景與該單位痛點的交集 ③ 期待在這邊深耕學習的具體方向。`
+      },
+      {
+        q: `5. 遇到完全不會回答的專業問題時怎麼辦？`,
+        hrGoal: `測試誠信與臨場解決問題的態度。最致命的是「不懂裝懂胡謅」或冷場只說「我不知道」。`,
+        formula: `【四步穩住法】① 禮貌確認題意（或請求 10 秒思考）② 坦承目前實務尚無接觸該工具/案例，絕不編造 ③ 連結自己掌握的相近經驗（「雖然我還沒操作過 X 系統，但實習時用過原理相似的 Y 系統⋯⋯」）④ 主動表達學習切入點並虛心詢問該技術在貴單位的應用場景。`
+      },
+      {
+        q: `6. 為什麼離開上一份實習／打工？`,
+        hrGoal: `檢查你是否是「情緒性離職」或「愛抱怨前主管的潛在麻煩製造者」。`,
+        formula: `永遠「就事論事、聚焦未來成長」。如果是實習期滿／畢業轉正，直接說明階段性目標達成，希望能進入與科系專長更貼合的長期舞台；若曾因排班與課業衝突或理念差異離開，簡短客觀帶過即可，絕不批評前主管或前同事。`
+      },
+      {
+        q: `7. 你的期望薪資是多少？`,
+        hrGoal: `看你對市場行情的了解度，以及是否「眼高手低」或「完全不重視自身價值」。`,
+        formula: `新鮮人建議先做足該縣市與科系的市場薪資調查（含底薪、津貼與三節），給予一個合理區間：「根據目前市場對本科系應屆生與具備相關證照的標準，我的期望區間大約在 X 萬到 Y 萬之間，但同時我也很看重貴單位的培訓資源與長期發展空間，願意依公司整體核薪制度討論。」`
+      }
+    ];
+
+    const REVERSE_QUESTIONS = [
+      { id: `rq1`, cat: `表現標準`, text: `如果一位新進人員在入職前 3 到 6 個月表現讓您非常滿意，他通常會做到哪些具體成果？` },
+      { id: `rq2`, cat: `工作痛點`, text: `這個職缺目前最急迫需要解決的問題，或新進人員最快能協助分擔的業務是什麼？` },
+      { id: `rq3`, cat: `培育制度`, text: `想了解貴單位的新人導入流程，是否有導師（Mentor / Preceptor）帶教或階段性評核機制？` },
+      { id: `rq4`, cat: `團隊協作`, text: `這個職位日常最常與哪些部門或職類合作？團隊目前的溝通與交接風格大概是什麼樣子？` },
+      { id: `rq5`, cat: `職位脈絡`, text: `想請問這個職位是因應業務擴編新增的，還是補缺？做得好的人第一年最常遇到的挑戰是什麼？` },
+      { id: `rq6`, cat: `價值延伸`, text: `根據剛才的交流，您覺得我目前的背景或實習經驗，還有哪些地方需要先補強才能更順利銜接？` }
+    ];
+
+    const TABOO_DATA = [
+      {
+        cat: `leaving`,
+        ng: `「我沒有什麼想問的問題。」`,
+        hr: `面試官會認為你對這份工作缺乏好奇心、準備不足，或只是來隨便逛逛。`,
+        fix: `改說：「有的，我想請教這個職位前半年最看重的新人能力指標是什麼？」`
+      },
+      {
+        cat: `attitude`,
+        ng: `「請問貴公司是做什麼的？／這職位工作內容是什麼？」`,
+        hr: `代表完全沒看職缺說明與公司官網，缺乏基本敬業度與主動性。`,
+        fix: `改說：「我查過貴單位近期致力於 XX 服務，想更深入了解實際在團隊中的執行分工。」`
+      },
+      {
+        cat: `leaving`,
+        ng: `「我前老闆／前實習學姐真的很糟糕，每天都…」`,
+        hr: `面試官會擔心你缺乏衝突處理能力，且擔心錄取後未來你也會這樣抱怨新團隊。`,
+        fix: `改說：「雖然當時在溝通節奏上有些磨合，但這段經驗讓我學會更早主動確認期望。」`
+      },
+      {
+        cat: `expression`,
+        ng: `「雖然我從沒做過／我知道我不夠資格，但是…」`,
+        hr: `履歷上已知你是畢業生，重複自我貶低只會放大缺乏經驗的弱點、削弱說服力。`,
+        fix: `直接連結可轉移能力：「我在實習與專題中累積了 XX 實作，能幫助我快速上手這項任務。」`
+      },
+      {
+        cat: `expression`,
+        ng: `「這個問題我不知道。」（停頓冷場）`,
+        hr: `透露出缺乏獨立思考或面對未知問題直接雙手一攤的消極態度。`,
+        fix: `改說：「目前還沒實際遇過該情境，但以我過去處理相似問題的邏輯，我會先做以下三步查證…」`
+      },
+      {
+        cat: `attitude`,
+        ng: `「這份工作對我未來事業是一塊很好的敲門磚。」`,
+        hr: `聽起來你做不久、只想把公司當跳板學完就走，沒有企業願意白費培訓成本。`,
+        fix: `改說：「貴單位的實務舞台與我的職涯方向高度契合，我希望能在此紮根累積 2–3 年以上的深度貢獻。」`
+      },
+      {
+        cat: `attitude`,
+        ng: `「我沒有任何缺點／沒人比我更適合這個職位。」`,
+        hr: `缺乏自我覺察的過度自誇，容易讓人覺得固執、未來在團隊中難以接受指導回饋。`,
+        fix: `坦承一個可控小缺點並附上具體修正機制，用 STAR 成績代替主觀自誇。`
+      },
+      {
+        cat: `attitude`,
+        ng: `「這份工作薪水多少？什麼時候能升遷？能準時下班嗎？」`,
+        hr: `還沒展現價值就急著談條件，容易讓面試官覺得缺乏工作投入意願。`,
+        fix: `先專注討論工作挑戰與貢獻，薪資福利等對方提起或留到最後階段再禮貌詢問。`
+      },
+      {
+        cat: `expression`,
+        ng: `「這是個好問題！／主管你戴的錶（穿的衣服）真好看！」`,
+        hr: `顯得像社交敷衍或刻意討好吹捧，專業面試中反而令人覺得不夠真誠踏實。`,
+        fix: `針對問題直接條理回答；若要讚美，請讚美公司產品策略或團隊成果。`
+      },
+      {
+        cat: `expression`,
+        ng: `「呃、老實說、其實我真的是…」（大量語助詞）`,
+        hr: `過多「老實說」會讓人懷疑前面是不是沒說實話；「呃…」則顯得準備不足且不夠自信。`,
+        fix: `事前把 STAR 案例大聲唸出來計時練習，允許自己沉默 2 秒思考後再穩健開口。`
+      },
+      {
+        cat: `expression`,
+        ng: `「我們團隊當時一起做了很多事，最後專案完成了。」`,
+        hr: `全程用「我們」且沒有量化結果，面試官根本看不出「你」個人的價值在哪裡。`,
+        fix: `強制在 Action 欄位用「我分析、我提案、我執行」，並在 Result 說出具體數字或肯定回饋。`
+      }
+    ];
+
+    const CHECKLIST_PHASES = [
+      {
+        id: `pre`,
+        title: `面試前｜黃金準備期`,
+        items: [
+          { id: `c1`, text: `收到邀約後禮貌回覆確認日期、地點／視訊連結與面試官職稱` },
+          { id: `c2`, text: `完成企業功課：瀏覽官網服務、企業文化與近期 3 個月新聞動態` },
+          { id: `c3`, text: `準備 1 分鐘與 3 分鐘版自我介紹講稿，大聲朗讀計時修正語助詞` },
+          { id: `c4`, text: `備妥 3–5 個王牌 STAR(R) 故事並控制在 90–120 秒內自然流暢說出` },
+          { id: `c5`, text: `印出最新履歷紙本、科系證照影本或作品集，並確認交通路線／視訊網路麥克風` },
+          { id: `c6`, text: `確認符合產業的整齊儀容（護理/長照/幼保潔淨俐落；餐旅/視光親切端莊；資訊/企管專業有精神）` }
+        ]
+      },
+      {
+        id: `during`,
+        title: `面試中｜現場關鍵表現`,
+        items: [
+          { id: `c7`, text: `提早 10 分鐘抵達現場（或提前 5 分鐘進入視訊會議室待命）` },
+          { id: `c8`, text: `保持自然眼神交流、微笑與挺直坐姿，注意不隨意抖腳或雙手交叉` },
+          { id: `c9`, text: `回答採「先講結論、再分點或 STAR 展開」，不照本宣科背履歷` },
+          { id: `c10`, text: `遇突發難題不慌張不瞎掰，禮貌請面試官給 10 秒思考或連結相近經驗` },
+          { id: `c11`, text: `面試尾聲把握機會提出事先精選的 2–3 個有深度反問問題` }
+        ]
+      },
+      {
+        id: `post`,
+        title: `面試後｜加分跟進與復盤`,
+        items: [
+          { id: `c12`, text: `離開後趁記憶猶新，立即記下今天被問到的題目與現場卡關點` },
+          { id: `c13`, text: `在 24 小時內寄出簡短有禮的感謝信（可重申一件面試聊到的亮點與熱忱）` },
+          { id: `c14`, text: `客觀檢視面試官回答的反問問題，評估機構文化與職缺是否真正適合自己` },
+          { id: `c15`, text: `針對沒答好的題目修正 STAR(R) 擬答，存回個人面試題庫供下一場複習` }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================
+
+    let appState = {
+      dept: `nursing`,
+      track: `univ`,
+      selectedMandalaId: 0,
+      selectedScenarioIdx: 0,
+      tabooFilter: `all`,
+      mandalaNotes: {},     // key: `${dept}_${slotId}` -> string
+      starDrafts: {},       // key: `${dept}_${idx}` -> { s, t, a, r, refl }
+      pickedReverseQs: [],  // array of rq ids
+      checkedItems: {}      // key: item id -> boolean
+    };
+
+    let timerSeconds = 120;
+    let timerRunning = false;
+    let timerIntervalId = null;
+
+    function getMandalaKey(slotId) {
+      return `${appState.dept}_${slotId}`;
+    }
+
+    function getStarKey() {
+      return `${appState.dept}_${appState.selectedScenarioIdx}`;
+    }
+
+    const STORAGE_KEY = `interviewWorkshop_v1`;
+
+    function showStatus(messageText) {
+      const statusEl = document.getElementById('save-status');
+      if (!statusEl || !messageText) return;
+      statusEl.textContent = messageText;
+      setTimeout(function() {
+        const s = document.getElementById('save-status');
+        if (s && s.textContent === messageText) s.textContent = ``;
+      }, 2200);
+    }
+
+    function persistState(messageText) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        showStatus(messageText);
+      } catch (err) {
+        console.error('State save error:', err);
+        showStatus(`此瀏覽器無法儲存（可能為無痕模式），請記得匯出備忘錄`);
+      }
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (err) {
+        console.error('State restore error:', err);
+        return null;
+      }
+    }
+
+    // =========================================================
+    // 3. RENDERING FUNCTIONS
+    // =========================================================
+
+    function renderDeptControls() {
+      const container = document.getElementById('dept-pills');
+      if (!container) return;
+      let html = ``;
+      Object.values(DEPARTMENTS).forEach(function(d) {
+        const activeClass = d.id === appState.dept ? ` is-active` : ``;
+        html += `<button type="button" class="dept-btn${activeClass}" onclick="setDept('${d.id}')">${d.name}</button>`;
+      });
+      container.innerHTML = html;
+
+      const btnUniv = document.getElementById('track-univ');
+      const btnFive = document.getElementById('track-five');
+      if (btnUniv) btnUniv.classList.toggle('is-active', appState.track === `univ`);
+      if (btnFive) btnFive.classList.toggle('is-active', appState.track === `five`);
+
+      const dept = DEPARTMENTS[appState.dept];
+      const banner = document.getElementById('dept-brief-banner');
+      if (banner && dept) {
+        const trackTitle = appState.track === `univ` ? `大學畢業生視角` : `五專畢業生視角`;
+        const trackTip = appState.track === `univ` ? dept.univFocus : dept.fiveFocus;
+        banner.innerHTML = `<strong>${dept.name}（${dept.shortTag}）· ${trackTitle}：</strong>${trackTip}`;
+      }
+    }
+
+    function renderKPIs() {
+      // 1. Mandala (slots 1..8 for current dept)
+      let mandalaCount = 0;
+      for (let i = 1; i <= 8; i++) {
+        const val = appState.mandalaNotes[getMandalaKey(i)];
+        if (val && val.trim().length > 0) mandalaCount++;
+      }
+      const kpiMVal = document.getElementById('kpi-mandala-val');
+      const kpiMBar = document.getElementById('kpi-mandala-bar');
+      if (kpiMVal) kpiMVal.textContent = `${mandalaCount} / 8`;
+      if (kpiMBar) {
+        kpiMBar.style.width = `${Math.round((mandalaCount / 8) * 100)}%`;
+        kpiMBar.classList.toggle('is-complete', mandalaCount === 8);
+      }
+
+      // 2. STAR scenarios for current dept
+      let starCount = 0;
+      for (let idx = 0; idx < 3; idx++) {
+        const d = appState.starDrafts[`${appState.dept}_${idx}`];
+        if (d && (d.s || d.a || d.r) && ((d.s || ``).trim().length + (d.a || ``).trim().length > 10)) {
+          starCount++;
+        }
+      }
+      const kpiSVal = document.getElementById('kpi-star-val');
+      const kpiSBar = document.getElementById('kpi-star-bar');
+      if (kpiSVal) kpiSVal.textContent = `${starCount} / 3`;
+      if (kpiSBar) {
+        kpiSBar.style.width = `${Math.round((starCount / 3) * 100)}%`;
+        kpiSBar.classList.toggle('is-complete', starCount === 3);
+      }
+
+      // 3. Reverse questions
+      const rqLen = appState.pickedReverseQs.length;
+      const kpiRVal = document.getElementById('kpi-reverse-val');
+      const kpiRBar = document.getElementById('kpi-reverse-bar');
+      if (kpiRVal) kpiRVal.textContent = `${rqLen} / 3`;
+      if (kpiRBar) {
+        const pct = Math.min(100, Math.round((rqLen / 3) * 100));
+        kpiRBar.style.width = `${pct}%`;
+        kpiRBar.classList.toggle('is-complete', rqLen >= 2);
+      }
+
+      // 4. Checklist
+      let totalChecks = 0;
+      let doneChecks = 0;
+      CHECKLIST_PHASES.forEach(function(p) {
+        p.items.forEach(function(item) {
+          totalChecks++;
+          if (appState.checkedItems[item.id]) doneChecks++;
+        });
+      });
+      const kpiCVal = document.getElementById('kpi-check-val');
+      const kpiCBar = document.getElementById('kpi-check-bar');
+      if (kpiCVal) kpiCVal.textContent = `${doneChecks} / ${totalChecks}`;
+      if (kpiCBar) {
+        kpiCBar.style.width = `${Math.round((doneChecks / totalChecks) * 100)}%`;
+        kpiCBar.classList.toggle('is-complete', doneChecks === totalChecks);
+      }
+    }
+
+    function renderMandala() {
+      const grid = document.getElementById('mandala-grid');
+      const dept = DEPARTMENTS[appState.dept];
+      if (!grid || !dept) return;
+
+      let html = ``;
+      MANDALA_SLOTS.forEach(function(slot) {
+        const isCenter = slot.id === 0;
+        const isSelected = appState.selectedMandalaId === slot.id;
+        const savedNote = appState.mandalaNotes[getMandalaKey(slot.id)] || ``;
+        const isFilled = savedNote.trim().length > 0;
+
+        let classes = `mandala-cell`;
+        if (isCenter) classes += ` is-center`;
+        if (isSelected) classes += ` is-selected`;
+        if (isFilled) classes += ` is-filled`;
+
+        const defaultPreview = isCenter
+          ? dept.centerGoal[appState.track]
+          : dept.mandalaTips[slot.id].keywords.slice(0, 2).join(`・`);
+
+        const previewText = isFilled ? savedNote : defaultPreview;
+        const statusText = isCenter
+          ? (isFilled ? `自訂定位` : `核心目標`)
+          : (isFilled ? `已盤點` : `點擊填寫`);
+
+        html += `
+          <button type="button" class="${classes}" onclick="selectMandalaSlot(${slot.id})">
+            <div class="mandala-cell-head">
+              <span class="mandala-cell-num">${isCenter ? `CORE` : `0${slot.id}`}</span>
+              <span class="mandala-status-dot">${statusText}</span>
+            </div>
+            <div class="mandala-cell-title">${slot.label}</div>
+            <div class="mandala-cell-preview">${escapeHtml(previewText)}</div>
+          </button>
+        `;
+      });
+      grid.innerHTML = html;
+
+      renderMandalaInspector();
+    }
+
+    function renderMandalaInspector() {
+      const dept = DEPARTMENTS[appState.dept];
+      const slot = MANDALA_SLOTS.find(function(s) { return s.id === appState.selectedMandalaId; }) || MANDALA_SLOTS[4];
+      if (!dept || !slot) return;
+
+      const badge = document.getElementById('inspector-badge');
+      const subtitle = document.getElementById('inspector-subtitle');
+      const title = document.getElementById('inspector-title');
+      const hrWhy = document.getElementById('inspector-hr-why');
+      const kwContainer = document.getElementById('inspector-keywords');
+      const input = document.getElementById('mandala-note-input');
+      const charCount = document.getElementById('mandala-char-count');
+
+      if (slot.id === 0) {
+        if (badge) badge.textContent = `核心錄取定位`;
+        if (subtitle) subtitle.textContent = `CORE · ${dept.name}`;
+        if (title) title.textContent = dept.centerGoal[appState.track];
+        if (hrWhy) hrWhy.textContent = `這句話是你整場面試的主軸。所有的自我介紹與 STAR 案例，都應該緊扣這個核心定位，讓面試官在結束後用一句話記住你！`;
+        if (kwContainer) {
+          kwContainer.innerHTML = `<span class="tag-chip">${appState.track === `univ` ? `理論與整合視角` : `實作與即戰力視角`}</span><span class="tag-chip">${dept.name}專業特質</span>`;
+        }
+      } else {
+        const tip = dept.mandalaTips[slot.id];
+        if (badge) badge.textContent = slot.phase;
+        if (subtitle) subtitle.textContent = `GRID 0${slot.id} · ${dept.name}`;
+        if (title) title.textContent = slot.label;
+        if (hrWhy) hrWhy.textContent = tip.why;
+        if (kwContainer) {
+          kwContainer.innerHTML = tip.keywords.map(function(k) {
+            return `<span class="tag-chip">${escapeHtml(k)}</span>`;
+          }).join(``);
+        }
+      }
+
+      const saved = appState.mandalaNotes[getMandalaKey(slot.id)] || ``;
+      if (input) {
+        input.value = saved;
+        input.placeholder = slot.id === 0
+          ? `寫下你為自己設定的一句話面試定位（例如：我是具有 800 小時臨床實習、擅長安撫焦急家屬的護理新血）`
+          : `記錄你能證明「${slot.label}」的真實經歷、數字或關鍵字…`;
+      }
+      if (charCount) charCount.textContent = `${saved.length} 字`;
+    }
+
+    function renderSimulator() {
+      const dept = DEPARTMENTS[appState.dept];
+      if (!dept) return;
+
+      const tabsEl = document.getElementById('scenario-tabs');
+      if (tabsEl) {
+        let tabsHtml = ``;
+        dept.scenarios.forEach(function(sc, idx) {
+          const activeClass = idx === appState.selectedScenarioIdx ? ` is-active` : ``;
+          tabsHtml += `
+            <button type="button" role="tab" aria-selected="${idx === appState.selectedScenarioIdx}" class="scenario-tab${activeClass}" onclick="selectScenario(${idx})">
+              <span class="scenario-tab-tag">情境 0${idx + 1} · ${sc.type}</span>
+              <span class="scenario-tab-name">${sc.title}</span>
+            </button>
+          `;
+        });
+        tabsEl.innerHTML = tabsHtml;
+      }
+
+      const sc = dept.scenarios[appState.selectedScenarioIdx] || dept.scenarios[0];
+      const qTypeEl = document.getElementById('sim-q-type');
+      const qTextEl = document.getElementById('sim-q-text');
+      const hrIntentEl = document.getElementById('sim-hr-intent');
+      const trackHeadEl = document.getElementById('sim-track-heading');
+      const trackTipEl = document.getElementById('sim-track-tip');
+      const ngEl = document.getElementById('sim-ng-example');
+      const okEl = document.getElementById('sim-ok-example');
+
+      if (qTypeEl) qTypeEl.textContent = `${dept.name} · ${sc.type}`;
+      if (qTextEl) qTextEl.textContent = sc.question;
+      if (hrIntentEl) hrIntentEl.textContent = sc.hrIntent;
+      if (trackHeadEl) trackHeadEl.textContent = appState.track === `univ` ? `大學生回答切角建議` : `五專生回答切角建議`;
+      if (trackTipEl) trackTipEl.textContent = appState.track === `univ` ? dept.univFocus : dept.fiveFocus;
+      if (ngEl) ngEl.textContent = sc.ng;
+      if (okEl) okEl.textContent = sc.ok;
+
+      // Load user's draft or empty fields
+      const draft = appState.starDrafts[getStarKey()] || { s: ``, t: ``, a: ``, r: ``, refl: `` };
+      const elS = document.getElementById('star-s');
+      const elT = document.getElementById('star-t');
+      const elA = document.getElementById('star-a');
+      const elR = document.getElementById('star-r');
+      const elRefl = document.getElementById('star-refl');
+      if (elS) elS.value = draft.s || ``;
+      if (elT) elT.value = draft.t || ``;
+      if (elA) elA.value = draft.a || ``;
+      if (elR) elR.value = draft.r || ``;
+      if (elRefl) elRefl.value = draft.refl || ``;
+
+      evaluateStarDraft();
+    }
+
+    function evaluateStarDraft() {
+      const fbEl = document.getElementById('star-coach-feedback');
+      if (!fbEl) return;
+
+      const draft = appState.starDrafts[getStarKey()] || { s: ``, t: ``, a: ``, r: ``, refl: `` };
+      const s = (draft.s || ``).trim();
+      const t = (draft.t || ``).trim();
+      const a = (draft.a || ``).trim();
+      const r = (draft.r || ``).trim();
+      const refl = (draft.refl || ``).trim();
+      const totalChars = s.length + t.length + a.length + r.length + refl.length;
+
+      if (totalChars === 0) {
+        fbEl.innerHTML = `
+          <strong>HR 即時結構健檢</strong>
+          <div class="feedback-item is-warn">開始在上方欄位輸入你的擬答，或點選左側「將高分範本帶入右側修改」，系統會即時檢查你的語速秒數、個人主體性（「我」vs「我們」）與量化成果。</div>
+        `;
+        return;
+      }
+
+      const estSeconds = Math.round(totalChars / 3.6);
+      const items = [];
+
+      // Check 1: Pacing 90-120s
+      if (estSeconds < 50) {
+        items.push(`<div class="feedback-item is-warn">⏱ 預估口說約 ${estSeconds} 秒（偏短）。建議再補充「A 行動」中的具體步驟，目標落在 90–120 秒最飽滿。</div>`);
+      } else if (estSeconds <= 130) {
+        items.push(`<div class="feedback-item is-good">✅ 預估口說約 ${estSeconds} 秒，剛好落在 90–120 秒黃金區間！</div>`);
+      } else {
+        items.push(`<div class="feedback-item is-bad">⚠️ 預估口說約 ${estSeconds} 秒（偏長）。請精簡「S 情境」背景鋪陳至 2 句話內，避免面試官分心。</div>`);
+      }
+
+      // Check 2: "我們" vs "我" in Action
+      const weMatches = (a.match(/我們/g) || []).length;
+      const iMatches = (a.match(/我/g) || []).length - weMatches;
+      if (a.length > 0 && weMatches > 0 && iMatches <= weMatches) {
+        items.push(`<div class="feedback-item is-bad">⚠️ 行動欄出現了「我們」${weMatches} 次：請把團隊成就拆解成「我分析、我協調、我執行」，用「我」當主角！</div>`);
+      } else if (a.length >= 25 && iMatches > 0) {
+        items.push(`<div class="feedback-item is-good">✅ Action 欄清楚以「我」為第一人稱描述具體執行步驟，佔整體篇幅比例良好。</div>`);
+      }
+
+      // Check 3: Result quantification or qualitative evidence
+      const hasNumber = /\d+|%|分|倍|次|天|小時|人|成/.test(r);
+      if (r.length === 0) {
+        items.push(`<div class="feedback-item is-warn">📊 尚未填寫 Result 結果：一個沒有結果的故事等於白說，請補上數據或他人的具體回饋。</div>`);
+      } else if (hasNumber) {
+        items.push(`<div class="feedback-item is-good">✅ Result 結果包含可量化數字或時間指標，說服力佳！</div>`);
+      } else {
+        items.push(`<div class="feedback-item is-warn">💡 Result 目前偏向文字敘述，若無法量化，建議明確寫出「主管稱讚、顧客讚美卡、被團隊採納」等質化證據。</div>`);
+      }
+
+      // Check 4: Reflection check on Scenario 3 (STARR)
+      if (appState.selectedScenarioIdx === 2 && refl.length < 8) {
+        items.push(`<div class="feedback-item is-warn">🔄 此題為失敗／挫折反思題（STARR），記得在最後一個 R 補充你學到什麼與後續預防機制！</div>`);
+      }
+
+      fbEl.innerHTML = `<strong>HR 即時結構健檢（總字數 ${totalChars} 字）</strong>` + items.join(``);
+    }
+
+    function renderCommonQA() {
+      const qaEl = document.getElementById('common-qa-list');
+      if (qaEl) {
+        let html = ``;
+        COMMON_QA_DATA.forEach(function(item, idx) {
+          const openClass = idx === 0 ? ` is-open` : ``;
+          html += `
+            <div class="accordion-item${openClass}" id="qa-item-${idx}">
+              <button type="button" class="accordion-trigger" aria-expanded="${idx === 0}" onclick="toggleAccordion(${idx})">
+                <span>${item.q}</span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p style="margin: var(--space-sm) 0;"><strong>HR 評估意圖：</strong>${item.hrGoal}</p>
+                <p style="margin: 0; color: var(--secondary);"><strong>高分回答策略：</strong>${item.formula}</p>
+              </div>
+            </div>
+          `;
+        });
+        qaEl.innerHTML = html;
+      }
+
+      renderReverseQuestions();
+    }
+
+    function renderReverseQuestions() {
+      const rqEl = document.getElementById('reverse-q-list');
+      const countEl = document.getElementById('reverse-picked-count');
+      if (countEl) countEl.textContent = `已選 ${appState.pickedReverseQs.length} / 3 題`;
+      if (!rqEl) return;
+
+      let html = ``;
+      REVERSE_QUESTIONS.forEach(function(rq) {
+        const picked = appState.pickedReverseQs.includes(rq.id);
+        html += `
+          <label class="reverse-q-item${picked ? ` is-picked` : ``}">
+            <input type="checkbox" class="reverse-q-check" ${picked ? `checked` : ``} onchange="toggleReverseQ('${rq.id}')">
+            <div>
+              <span class="tag-chip" style="margin-bottom: 4px;">${rq.cat}</span>
+              <div style="font-size: 0.9375rem; font-weight: 500;">${rq.text}</div>
+            </div>
+          </label>
+        `;
+      });
+      rqEl.innerHTML = html;
+    }
+
+    function renderTabooGrid() {
+      const bar = document.getElementById('taboo-filter-bar');
+      if (bar) {
+        const pills = bar.querySelectorAll('.filter-pill');
+        const map = [`all`, `attitude`, `expression`, `leaving`];
+        pills.forEach(function(p, i) {
+          p.classList.toggle('is-active', map[i] === appState.tabooFilter);
+        });
+      }
+
+      const grid = document.getElementById('taboo-grid');
+      if (!grid) return;
+
+      const filtered = TABOO_DATA.filter(function(item) {
+        return appState.tabooFilter === `all` || item.cat === appState.tabooFilter;
+      });
+
+      grid.innerHTML = filtered.map(function(item) {
+        return `
+          <article class="taboo-card">
+            <div class="taboo-quote">❌ ${item.ng}</div>
+            <div class="taboo-hr"><strong>HR 內心解讀：</strong>${item.hr}</div>
+            <div class="taboo-fix"><strong>✅ 高情商翻譯：</strong>${item.fix}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-phases');
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_PHASES.map(function(phase) {
+        const doneInPhase = phase.items.filter(function(it) { return !!appState.checkedItems[it.id]; }).length;
+        const rows = phase.items.map(function(it) {
+          const checked = !!appState.checkedItems[it.id];
+          return `
+            <label class="checklist-row">
+              <input type="checkbox" class="checklist-input" ${checked ? `checked` : ``} onchange="toggleCheckItem('${it.id}')">
+              <span class="checklist-text${checked ? ` is-done` : ``}">${it.text}</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <div class="figure-card">
+            <div class="dossier-bar">
+              <div class="dossier-bar-left">
+                <span class="dossier-pill">${phase.title}</span>
+              </div>
+              <span class="index-num">${doneInPhase} / ${phase.items.length}</span>
+            </div>
+            <div>${rows}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================
+    // 4. INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================
+
+    function setDept(deptId) {
+      if (!DEPARTMENTS[deptId]) return;
+      appState.dept = deptId;
+      appState.selectedScenarioIdx = 0;
+      renderDeptControls();
+      renderMandala();
+      renderSimulator();
+      renderKPIs();
+      refreshIcons();
+      persistState(`已切換至${DEPARTMENTS[deptId].name}`);
+    }
+
+    function setTrack(trackId) {
+      appState.track = trackId;
+      renderDeptControls();
+      renderMandala();
+      renderSimulator();
+      persistState(`已切換為${trackId === `univ` ? `大學生` : `五專生`}視角`);
+    }
+
+    function selectMandalaSlot(slotId) {
+      appState.selectedMandalaId = slotId;
+      renderMandala();
+    }
+
+    function saveMandalaNote(value) {
+      appState.mandalaNotes[getMandalaKey(appState.selectedMandalaId)] = value;
+      const charCount = document.getElementById('mandala-char-count');
+      if (charCount) charCount.textContent = `${value.length} 字`;
+
+      // Update just the grid preview/status without losing textarea focus
+      const grid = document.getElementById('mandala-grid');
+      if (grid) {
+        const buttons = grid.querySelectorAll('.mandala-cell');
+        MANDALA_SLOTS.forEach(function(slot, index) {
+          if (slot.id === appState.selectedMandalaId && buttons[index]) {
+            const btn = buttons[index];
+            const isFilled = value.trim().length > 0;
+            btn.classList.toggle('is-filled', isFilled);
+            const dot = btn.querySelector('.mandala-status-dot');
+            const prev = btn.querySelector('.mandala-cell-preview');
+            if (dot) {
+              dot.textContent = slot.id === 0 ? (isFilled ? `自訂定位` : `核心目標`) : (isFilled ? `已盤點` : `點擊填寫`);
+            }
+            if (prev) {
+              const dept = DEPARTMENTS[appState.dept];
+              const fallback = slot.id === 0 ? dept.centerGoal[appState.track] : dept.mandalaTips[slot.id].keywords.slice(0, 2).join(`・`);
+              prev.textContent = isFilled ? value : fallback;
+            }
+          }
+        });
+      }
+      renderKPIs();
+      persistState(`九宮格筆記已儲存`);
+    }
+
+    function fillMandalaTemplate() {
+      const dept = DEPARTMENTS[appState.dept];
+      const slotId = appState.selectedMandalaId;
+      let text = ``;
+      if (slotId === 0) {
+        text = dept.centerGoal[appState.track] + `（可補充代表性經驗：例如我在實習中曾完成…）`;
+      } else {
+        const tip = dept.mandalaTips[slotId];
+        text = `【重點項目】${tip.keywords.slice(0, 2).join(`、`)}\n【我的具體實例】在【時間／單位】時，我曾親自【具體行動】，帶來【量化或肯定結果】。`;
+      }
+      const input = document.getElementById('mandala-note-input');
+      if (input) input.value = text;
+      saveMandalaNote(text);
+    }
+
+    function selectScenario(idx) {
+      appState.selectedScenarioIdx = idx;
+      renderSimulator();
+    }
+
+    function saveStarField(field, value) {
+      const key = getStarKey();
+      if (!appState.starDrafts[key]) {
+        appState.starDrafts[key] = { s: ``, t: ``, a: ``, r: ``, refl: `` };
+      }
+      appState.starDrafts[key][field] = value;
+      evaluateStarDraft();
+      renderKPIs();
+      persistState(`STAR(R) 擬答已自動存檔`);
+    }
+
+    function loadSampleIntoEditor() {
+      const dept = DEPARTMENTS[appState.dept];
+      const sc = dept.scenarios[appState.selectedScenarioIdx];
+      if (!sc || !sc.draft) return;
+
+      const key = getStarKey();
+      appState.starDrafts[key] = {
+        s: sc.draft.s,
+        t: sc.draft.t,
+        a: sc.draft.a,
+        r: sc.draft.r,
+        refl: sc.draft.refl
+      };
+      renderSimulator();
+      renderKPIs();
+      persistState(`已帶入參考範本，請依個人經歷修改`);
+    }
+
+    function toggleAccordion(idx) {
+      const item = document.getElementById(`qa-item-${idx}`);
+      if (!item) return;
+      const isOpen = item.classList.toggle('is-open');
+      const btn = item.querySelector('.accordion-trigger');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? `true` : `false`);
+    }
+
+    function toggleReverseQ(rqId) {
+      const idx = appState.pickedReverseQs.indexOf(rqId);
+      if (idx >= 0) {
+        appState.pickedReverseQs.splice(idx, 1);
+      } else {
+        appState.pickedReverseQs.push(rqId);
+      }
+      renderReverseQuestions();
+      renderKPIs();
+      persistState(`已更新反問清單`);
+    }
+
+    function setTabooFilter(cat) {
+      appState.tabooFilter = cat;
+      renderTabooGrid();
+    }
+
+    function toggleCheckItem(itemId) {
+      appState.checkedItems[itemId] = !appState.checkedItems[itemId];
+      renderChecklist();
+      renderKPIs();
+      persistState(`檢核表進度已儲存`);
+    }
+
+    // 120s Timer Controls
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      const phaseEl = document.getElementById('timer-phase');
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      if (display) {
+        display.textContent = `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+      }
+
+      const elapsed = 120 - timerSeconds;
+      const segS = document.getElementById('seg-s');
+      const segT = document.getElementById('seg-t');
+      const segA = document.getElementById('seg-a');
+      const segR = document.getElementById('seg-r');
+      const segRefl = document.getElementById('seg-refl');
+
+      if (segS) segS.classList.toggle('is-active', elapsed > 0 && elapsed <= 20);
+      if (segT) segT.classList.toggle('is-active', elapsed > 20 && elapsed <= 35);
+      if (segA) segA.classList.toggle('is-active', elapsed > 35 && elapsed <= 85);
+      if (segR) segR.classList.toggle('is-active', elapsed > 85 && elapsed <= 105);
+      if (segRefl) segRefl.classList.toggle('is-active', elapsed > 105);
+
+      if (phaseEl) {
+        if (elapsed === 0) {
+          phaseEl.textContent = `準備開講 · 建議總長 90–120 秒`;
+        } else if (elapsed <= 20) {
+          phaseEl.textContent = `S 情境階段（請在 20 秒內講完背景）`;
+        } else if (elapsed <= 35) {
+          phaseEl.textContent = `T 任務階段（簡短點出個人目標）`;
+        } else if (elapsed <= 85) {
+          phaseEl.textContent = `A 行動階段（主角是「我」！描述 2–3 步驟）`;
+        } else if (elapsed <= 105) {
+          phaseEl.textContent = `R 結果階段（講出量化數據或回饋）`;
+        } else if (timerSeconds > 0) {
+          phaseEl.textContent = `R 反思與收尾階段（總結學習與成長）`;
+        } else {
+          phaseEl.textContent = `時間到！完美控制在 2 分鐘內嗎？`;
+        }
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerRunning) {
+        clearInterval(timerIntervalId);
+        timerRunning = false;
+        if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> 繼續計時`;
+        refreshIcons();
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 120;
+        timerRunning = true;
+        if (btn) btn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i> 暫停`;
+        refreshIcons();
+        updateTimerUI();
+        timerIntervalId = setInterval(function() {
+          timerSeconds--;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            clearInterval(timerIntervalId);
+            timerRunning = false;
+            if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> 重新開始`;
+            refreshIcons();
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerIntervalId);
+      timerRunning = false;
+      timerSeconds = 120;
+      const btn = document.getElementById('timer-toggle-btn');
+      if (btn) btn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i> 開始計時`;
+      refreshIcons();
+      updateTimerUI();
+    }
+
+    function exportDossier() {
+      const dept = DEPARTMENTS[appState.dept];
+      const trackName = appState.track === `univ` ? `大學畢業生` : `五專畢業生`;
+      const lines = [];
+      lines.push(`==================================================`);
+      lines.push(`面試實戰個人備忘錄｜${dept.name}（${trackName}）`);
+      lines.push(`==================================================`);
+      lines.push(``);
+      lines.push(`【一、九宮格思考法盤點】`);
+      MANDALA_SLOTS.forEach(function(slot) {
+        const note = (appState.mandalaNotes[getMandalaKey(slot.id)] || ``).trim();
+        if (note) {
+          lines.push(`- ${slot.label}：${note.replace(/\n/g, ` `)}`);
+        }
+      });
+      lines.push(``);
+      lines.push(`【二、科系情境題 STAR(R) 擬答】`);
+      dept.scenarios.forEach(function(sc, idx) {
+        const d = appState.starDrafts[`${appState.dept}_${idx}`];
+        if (d && (d.s || d.t || d.a || d.r || d.refl)) {
+          lines.push(`題目 ${idx + 1}：${sc.question}`);
+          if (d.s) lines.push(`  S(情境)：${d.s}`);
+          if (d.t) lines.push(`  T(任務)：${d.t}`);
+          if (d.a) lines.push(`  A(行動)：${d.a}`);
+          if (d.r) lines.push(`  R(結果)：${d.r}`);
+          if (d.refl) lines.push(`  R(反思)：${d.refl}`);
+          lines.push(``);
+        }
+      });
+      lines.push(`【三、精選反問面試官問題】`);
+      REVERSE_QUESTIONS.forEach(function(rq) {
+        if (appState.pickedReverseQs.includes(rq.id)) {
+          lines.push(`- [${rq.cat}] ${rq.text}`);
+        }
+      });
+      lines.push(``);
+      lines.push(`【四、面試檢核表進度】`);
+      CHECKLIST_PHASES.forEach(function(p) {
+        lines.push(`${p.title}：`);
+        p.items.forEach(function(it) {
+          const mark = appState.checkedItems[it.id] ? `[已完成]` : `[待確認]`;
+          lines.push(`  ${mark} ${it.text}`);
+        });
+      });
+
+      const content = lines.join(`\n`);
+      try {
+        // 加上 BOM，讓 Windows 記事本能正確顯示繁體中文
+        const blob = new Blob([`\uFEFF` + content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `interview-prep-${appState.dept}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+        showStatus(`已匯出個人面試備忘錄`);
+      } catch (err) {
+        console.error('Export error:', err);
+        showStatus(`匯出失敗，請改用複製貼上保存`);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重設我的紀錄`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> 重設我的紀錄`;
+      appState.mandalaNotes = {};
+      appState.starDrafts = {};
+      appState.pickedReverseQs = [];
+      appState.checkedItems = {};
+      renderMandala();
+      renderSimulator();
+      renderReverseQuestions();
+      renderChecklist();
+      renderKPIs();
+      refreshIcons();
+      persistState(`已清空全部個人練習紀錄`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================
+    // 5. INITIALIZATION
+    // =========================================================
+
+    async function initApp() {
+      const saved = loadSavedState();
+      if (saved && typeof saved === 'object') {
+        if (saved.dept && DEPARTMENTS[saved.dept]) appState.dept = saved.dept;
+        if (saved.track === `univ` || saved.track === `five`) appState.track = saved.track;
+        if (typeof saved.selectedMandalaId === 'number') appState.selectedMandalaId = saved.selectedMandalaId;
+        if (typeof saved.selectedScenarioIdx === 'number') appState.selectedScenarioIdx = saved.selectedScenarioIdx;
+        if (saved.tabooFilter) appState.tabooFilter = saved.tabooFilter;
+        if (saved.mandalaNotes && typeof saved.mandalaNotes === 'object') appState.mandalaNotes = saved.mandalaNotes;
+        if (saved.starDrafts && typeof saved.starDrafts === 'object') appState.starDrafts = saved.starDrafts;
+        if (Array.isArray(saved.pickedReverseQs)) appState.pickedReverseQs = saved.pickedReverseQs;
+        if (saved.checkedItems && typeof saved.checkedItems === 'object') appState.checkedItems = saved.checkedItems;
+      }
+
+      renderDeptControls();
+      renderMandala();
+      renderSimulator();
+      renderCommonQA();
+      renderTabooGrid();
+      renderChecklist();
+      renderKPIs();
+      updateTimerUI();
+      refreshIcons();
+
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
