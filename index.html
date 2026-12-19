@@ -476,12 +476,15 @@
       box-shadow: 0 0 0 2px var(--secondary);
     }
     .mandala-cell.is-center {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
+      background: #dff1fb;
+      color: #17181a;
+      border-color: #9fd3ee;
+    }
+    .mandala-cell.is-center:hover {
+      background: #d0eaf8;
     }
     .mandala-cell.is-center.is-selected {
-      box-shadow: 0 0 0 3px var(--primary-container);
+      box-shadow: 0 0 0 3px #4aa3d6;
     }
     .mandala-cell.is-filled:not(.is-center) {
       box-shadow: inset 0 3px 0 var(--positive);
@@ -502,7 +505,7 @@
       color: var(--secondary);
     }
     .mandala-cell.is-center .mandala-cell-num {
-      color: var(--primary-container);
+      color: #1d5f85;
     }
     .mandala-status-dot {
       font-size: var(--label-size);
@@ -534,7 +537,7 @@
       overflow: hidden;
     }
     .mandala-cell.is-center .mandala-cell-preview {
-      color: var(--surface-container-high);
+      color: #3a4a55;
     }
 
     .mandala-inspector {
@@ -1008,6 +1011,15 @@
       .mandala-cell.is-center {
         grid-column: 1 / -1;
       }
+      .mandala-cell[data-slot="1"] { order: 1; }
+      .mandala-cell[data-slot="2"] { order: 2; }
+      .mandala-cell[data-slot="3"] { order: 3; }
+      .mandala-cell[data-slot="4"] { order: 4; }
+      .mandala-cell[data-slot="0"] { order: 5; }
+      .mandala-cell[data-slot="5"] { order: 6; }
+      .mandala-cell[data-slot="6"] { order: 7; }
+      .mandala-cell[data-slot="7"] { order: 8; }
+      .mandala-cell[data-slot="8"] { order: 9; }
       .control-row {
         flex-direction: column;
         align-items: stretch;
@@ -2036,15 +2048,16 @@
     };
 
     const MANDALA_SLOTS = [
-      { id: 1, label: `專業證照與技能`, phase: `能力驗證` },
-      { id: 2, label: `實習・專題實績`, phase: `過往證據` },
-      { id: 3, label: `機構動機與研究`, phase: `目標對焦` },
-      { id: 4, label: `高壓與突發應變`, phase: `危機處理` },
+      // 依 3×3 格位由左而右、由上而下排列；編號 1–8 從左上角起順時針
+      { id: 1, label: `專業證照與技能`, phase: `能力驗證` },   // 左上
+      { id: 2, label: `實習・專題實績`, phase: `過往證據` },   // 上中
+      { id: 3, label: `機構動機與研究`, phase: `目標對焦` },   // 右上
+      { id: 8, label: `反問與現場禮儀`, phase: `主動訊號` },   // 左中
       { id: 0, label: `核心錄取定位`, phase: `CENTER` },
-      { id: 5, label: `團隊溝通與衝突`, phase: `協作關係` },
-      { id: 6, label: `挫折反思與成長`, phase: `STARR 韌性` },
-      { id: 7, label: `職涯定位與學習`, phase: `長期潛力` },
-      { id: 8, label: `反問與現場禮儀`, phase: `主動訊號` }
+      { id: 4, label: `高壓與突發應變`, phase: `危機處理` },   // 右中
+      { id: 7, label: `職涯定位與學習`, phase: `長期潛力` },   // 左下
+      { id: 6, label: `挫折反思與成長`, phase: `STARR 韌性` }, // 下中
+      { id: 5, label: `團隊溝通與衝突`, phase: `協作關係` }    // 右下
     ];
 
     const COMMON_QA_DATA = [
@@ -2374,7 +2387,7 @@
           : (isFilled ? `已盤點` : `點擊填寫`);
 
         html += `
-          <button type="button" class="${classes}" onclick="selectMandalaSlot(${slot.id})">
+          <button type="button" class="${classes}" data-slot="${slot.id}" onclick="selectMandalaSlot(${slot.id})">
             <div class="mandala-cell-head">
               <span class="mandala-cell-num">${isCenter ? `CORE` : `0${slot.id}`}</span>
               <span class="mandala-status-dot">${statusText}</span>
